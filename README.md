@@ -8,6 +8,12 @@
 
 *真实 DSH 对话截图：`create_song` 返回的两个版本出现在同一个「对话内播放器」卡片里，点播放即可试听。*
 
+生成中的实时状态：
+
+![ACE Music 对话内播放器正在准备实时播放器，两个版本已开始生成](assets/player-card-live.png)
+
+*歌曲还在生成时，卡片已经出现在当前轮次下面并显示「自动刷新中」；完整录音就绪后无需再次调用工具，卡片会自行切换成上面的已完成版本。*
+
 ## 为什么说和 Codex 版一样
 
 ACE Music 的 Codex / ChatGPT 版本走的是同一个官方远程 MCP 入口 `https://acemusic.ai/mcp`，用 OAuth 登录。本连接器接入的是**同一个服务、同一个 OAuth 流程、同一套工具能力**，区别在于它把整套体验带进了 DeepSeek Harness：

@@ -8,6 +8,12 @@ This connector signs in to ACE Music's official remote MCP server over OAuth (St
 
 *A real DSH conversation. One `create_song` call returned two versions; both appear in the same "ACE MUSIC" card and play right in the chat.*
 
+While the songs are still generating:
+
+![The ACE Music inline player card showing "preparing live player" while two versions begin generating, with auto-refresh on](assets/player-card-live.png)
+
+*The card appears in the current turn as soon as generation starts. When the final recordings are ready, it switches to the completed versions shown above — no extra tool call needed.*
+
 ## Same capabilities as the Codex version
 
 The Codex / ChatGPT version of ACE Music uses the same official remote MCP endpoint, `https://acemusic.ai/mcp`, with OAuth sign-in. This connector uses **the same service, the same OAuth flow, and the same tool capabilities**, and brings that whole experience into DeepSeek Harness:
