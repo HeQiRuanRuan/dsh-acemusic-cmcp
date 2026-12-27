@@ -33,9 +33,9 @@ The Codex / ChatGPT version of ACE Music uses the same official remote MCP endpo
 - **One card per turn** — every turn that uses a player tool gets its own card. Reloads and replays rebuild the same nodes from `tool/result` events, so earlier cards stay available.
 - **Native controls** — cover, title, model, duration, status chips, plus play/pause, seek bar, volume, and the download menu from the browser's `<audio>` element.
 
-## Install
+## Install (detailed)
 
-Requires DeepSeek Harness `0.4.0-rc.1` or another `0.4.x` release (`engines.dsh: ^0.4.0-rc.1`).
+Prerequisites: DeepSeek Harness `0.4.0-rc.1` or another `0.4.x` release (`engines.dsh: ^0.4.0-rc.1`), an ACE Music account, and network access to `github.com` and `acemusic.ai`.
 
 Install spec:
 
@@ -43,15 +43,38 @@ Install spec:
 git+https://github.com/HeQiRuanRuan/dsh-acemusic-cmcp.git
 ```
 
-1. Add that install spec on DSH's **Plugins** page (or let DSH's plugin manager install from the Git URL).
-2. Enable the `dsh-acemusic-cmcp` bundle. You can also clone this repository and add the local directory on the Plugins page.
-3. If you have not authorized yet, call `ace_music_login` (or follow the browser page it opens). Approve the `songs:read songs:create` scope.
+### A. From GitHub (recommended)
+
+1. Open DSH Desktop and click **Plugins** in the left sidebar.
+2. Click **Add plugin** in the page header (the main button opens the install dialog; the arrow next to it also has **Install third-party plugin**).
+3. Paste `git+https://github.com/HeQiRuanRuan/dsh-acemusic-cmcp.git` into the input and press Enter / confirm. Keep the default install source if asked.
+4. Wait for the install to finish (fetching the repo plus pnpm, usually a few seconds). If **Enable now** appears, click it; otherwise find **dsh-acemusic-cmcp** in the plugin list and turn on its switch.
+5. On first enable, if there is no ACE Music grant yet, the connector opens ACE Music's OAuth page in your default browser. Sign in and approve the `songs:read songs:create` scope. If no browser page opens, ask DSH to call `ace_music_login` (for example: "Use ace_music_login to sign in to ACE Music").
+6. Have DSH call `ace_music_status`: `ACE Music connection status: connected`, server `acemusic 1.0.0`, and 10 `mcp__ace_music__*` tools mean the install is complete.
+
+### B. From a local directory (development or fallback)
+
+```sh
+git clone https://github.com/HeQiRuanRuan/dsh-acemusic-cmcp.git
+```
+
+In the **Add plugin** dialog, paste the absolute path of the cloned directory (for example `D:\plugins\dsh-acemusic-cmcp`), confirm the install and enable `dsh-acemusic-cmcp`. A local directory becomes a `link:` dependency in the profile; reload/restart after source edits. You can also unzip a repository download and use that directory, or point the dialog at the ZIP file.
+
+### Using it
 
 Then just ask DSH:
 
 > Write an upbeat pop song about a summer night road trip with ACE Music.
 
-When ACE returns the songs, they appear as a player card in the conversation. To bring back earlier songs, call `mcp__ace_music__show_songs` with their ids.
+The model calls ACE Music tools; returned songs appear as player cards in the conversation. To bring back earlier songs, call `mcp__ace_music__show_songs` with their ids.
+
+### Install troubleshooting
+
+- **Incompatible / skipped**: this release requires DSH `^0.4.0-rc.1`. Upgrade DSH to `0.4.0-rc.1` or another `0.4.x`; `0.3.x` cannot load this version.
+- **GitHub unreachable / timeout**: check your network or proxy and retry; or download/clone the repository another way and use the local-directory method. The dialog may offer a mirror option, but a local directory is the most reliable fallback.
+- **Installed but no player in the conversation**: check that the bundle switch is on, then refresh or reopen the page. Ask DSH to call `mcp__ace_music__show_songs` with existing song ids to bring a player back.
+- **Asked to sign in**: call `ace_music_login` to redo OAuth, then confirm `connected` with `ace_music_status`.
+- **Restart needed?** Usually not: DSH applies installs/enables live. If the UI does not refresh, reopen DSH or reload the page.
 
 ## Authorization and security
 

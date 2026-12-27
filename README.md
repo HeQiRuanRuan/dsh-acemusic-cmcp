@@ -33,9 +33,9 @@ ACE Music 的 Codex / ChatGPT 版本走的是同一个官方远程 MCP 入口 `h
 - **每轮独立**：同一对话里每一轮使用播放器工具都会得到自己的卡片；重载或回放时从 `tool/result` 事件重建，历史卡片不会丢。
 - **原生控件**：封面、标题、模型、时长、状态标签，以及播放/暂停、进度条、音量和下载菜单都由浏览器原生 `<audio>` 控件提供。
 
-## 安装
+## 安装（详细步骤）
 
-要求：DeepSeek Harness `0.4.0-rc.1` 或同一 `0.4.x` 版本（`engines.dsh: ^0.4.0-rc.1`）。
+前置条件：DeepSeek Harness `0.4.0-rc.1` 或同一 `0.4.x` 版本（`engines.dsh: ^0.4.0-rc.1`）、一个 ACE Music 账号，并可以访问 `github.com` 与 `acemusic.ai`。
 
 安装目标（install spec）：
 
@@ -43,15 +43,38 @@ ACE Music 的 Codex / ChatGPT 版本走的是同一个官方远程 MCP 入口 `h
 git+https://github.com/HeQiRuanRuan/dsh-acemusic-cmcp.git
 ```
 
-1. 在 DSH 的 **插件** 页面加入上面的 install spec（或让 DSH 的插件管理器按该 Git 地址安装）。
-2. 启用 `dsh-acemusic-cmcp` bundle。也可以 `git clone` 本仓库，然后在插件页面添加该本地目录。
-3. 首次使用如果还没授权，调用 `ace_music_login`（或按提示的浏览器授权页）登录 ACE Music 账号。授权页只需批准 `songs:read songs:create` 权限。
+### A. 从 GitHub 安装（推荐）
+
+1. 打开 DSH 桌面端，点击左侧栏的 **插件**。
+2. 点击页头的 **添加插件**（直接点主按钮即可；也可以点旁边的下拉箭头，选择 **安装第三方插件**）。
+3. 在输入框粘贴 `git+https://github.com/HeQiRuanRuan/dsh-acemusic-cmcp.git`，按 Enter 或确认安装。出现安装源选项时保持默认即可。
+4. 等待安装完成（拉取仓库并运行 pnpm，通常几秒）。如果出现 **立即启用**，点它；否则在插件列表找到 **dsh-acemusic-cmcp**，打开它的开关。
+5. 第一次启用时，如果还没有 ACE Music 授权，连接器会自动在默认浏览器打开 ACE Music 的 OAuth 页面。登录并批准 `songs:read songs:create` 权限。若浏览器没有自动弹出，可在对话里让 DSH 调用 `ace_music_login`（例如说「用 ace_music_login 登录 ACE Music」）。
+6. 让 DSH 调用 `ace_music_status` 验证：看到 `ACE Music 连接状态：connected`、服务器 `acemusic 1.0.0`、以及 10 个 `mcp__ace_music__*` 工具，即安装完成。
+
+### B. 从本地目录安装（开发或备用）
+
+```sh
+git clone https://github.com/HeQiRuanRuan/dsh-acemusic-cmcp.git
+```
+
+在 **添加插件** 对话框里直接粘贴克隆后的目录绝对路径（例如 `D:\plugins\dsh-acemusic-cmcp`），确认安装并启用 `dsh-acemusic-cmcp`。本地目录会以 `link:` 依赖记入 profile；改了源码后重新加载/重启即可生效。也可以下载仓库 ZIP 解压后使用解压目录，或在对话框里直接给出 ZIP 的路径。
+
+### 开始使用
 
 授权完成后，直接对 DSH 说：
 
 > 用 ACE Music 写一首关于夏夜公路旅行的歌，轻快流行，女声。
 
 模型会调用 ACE Music 工具；返回到对话里的歌曲会出现在播放卡片中。需要重新调出已有歌曲时，调用 `mcp__ace_music__show_songs`，传入歌曲 id 即可。
+
+### 安装常见问题
+
+- **安装时提示不兼容 / 被跳过**：本版本要求 DSH `^0.4.0-rc.1`。请先把 DSH 升级到 `0.4.0-rc.1` 或同一 `0.4.x`；`0.3.x` 无法加载这个版本。
+- **无法访问 GitHub / 连接超时**：检查网络或代理后重试；也可以使用上面的本地目录方式（先设法把仓库下载或克隆到本机）。安装对话框在网络失败时可能提供「改用国内镜像」，但 Git 仓库直连仍失败时本地目录最稳。
+- **装好但对话里没有播放器**：确认 bundle 开关是开的；如果刚启用，刷新或重开页面。让 DSH 调用 `mcp__ace_music__show_songs` 并传入已有歌曲 id，可把播放器重新调出。
+- **提示需要登录**：调用 `ace_music_login` 重新走 OAuth；登录完成后用 `ace_music_status` 确认 `connected`。
+- **安装过程要重启吗？** 通常不用，启用/安装后 DSH 会热应用；如果界面没刷新，重新打开 DSH 或刷新页面。
 
 ## 授权与安全
 
