@@ -1,6 +1,6 @@
 {
   "name": "dsh-acemusic-cmcp",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "type": "module",
   "description": "ACE Music connector for DeepSeek Harness: OAuth-secured official ACE Music MCP tools plus inline, auto-refreshing song player cards — the same ACE Music experience as the Codex version, inside DSH.",
   "keywords": [

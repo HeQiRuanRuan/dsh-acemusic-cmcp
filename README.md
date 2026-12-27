@@ -4,15 +4,15 @@
 
 它通过 OAuth 接入 ACE Music 官方远程 MCP（Streamable HTTP），把完整的 ACE Music 工具带进 DSH，并把歌曲结果直接渲染成**对话内的播放卡片**：歌曲一开始生成就能试听，完成后自动切换到完整录音。
 
-![DSH 对话内的 ACE Music 播放卡片：一次生成的两个已完成版本，带封面、时长与原生音频控件](assets/player-card.png)
+![DSH 对话内的 ACE Music 播放卡片：左上角是 ACE Music 品牌标识，右上角是「打开 ACE Music」按钮；一次生成的两个已完成版本带封面、时长与原生音频控件](assets/player-card.png)
 
-*真实 DSH 对话截图：`create_song` 返回的两个版本出现在同一个「对话内播放器」卡片里，点播放即可试听。*
+*真实 DSH 对话截图：`create_song` 返回的两个版本出现在同一个「对话内播放器」卡片里，点播放即可试听。卡片左上角是 ACE Music 的品牌标识与名称，右上角统一的「打开 ACE Music ↗」按钮直达个人创作台 `https://acemusic.ai/create/`；整轮回答完成后，卡片位于该轮最终回答的上方。*
 
-生成中的实时状态：
+*歌曲生成过程中，卡片会先显示「自动刷新中」或「实时生成流」；完整录音就绪后无需再次调用工具，卡片会自行切换成上面的已完成版本。*
 
-![ACE Music 对话内播放器正在准备实时播放器，两个版本已开始生成](assets/player-card-live.png)
+整轮完成后，卡片会停在最终回答的正上方——过程阶段回复之后、最终回答正文之前：
 
-*歌曲还在生成时，卡片已经出现在当前轮次下面并显示「自动刷新中」；完整录音就绪后无需再次调用工具，卡片会自行切换成上面的已完成版本。*
+![真实 DSH 对话截图：播放卡片位于最终回答上方，卡片上方是过程阶段回复，下方紧接最终回答正文](assets/player-card-placement.png)
 
 ## 为什么说和 Codex 版一样
 
@@ -41,9 +41,11 @@ DSH 0.4.0-rc.1 的通用 MCP 连接器（`@deepseek-ai/dsh-mcp-manager` / `@deep
 ## 对话内播放卡片
 
 - **即时出现**：`create_song`、`get_song`、`show_songs` 返回歌曲后，播放器立刻成为当前轮次的 Chat 节点，不必等整轮回答结束。
-- **多版本**：一次 `create_song` 返回的两个版本会并排展示在同一个「ACE MUSIC」卡片里（截图里是《草莓汽水星期五》的版本 A / 版本 B）。
+- **最终回答上方**：生成过程中卡片跟随第一处歌曲结果即时出现；这一轮给出最终回答后，卡片自动移到最终回答的正上方（在过程内容之后、回答正文之前），回到播放器时不用在长回答中间翻找。锚点是 DSH Chat 节点的 `anchorSeq`：识别到最后一个 Step 中带可见文本、没有工具调用的 Assistant 消息后，取该 Step 起始事件之前的合成位置。
+- **多版本**：一次 `create_song` 返回的两个版本会一起展示在同一个「ACE MUSIC」卡片里（截图里是《无聊得刚刚好》的版本 A / 版本 B）。
+- **统一入口**：卡片左上角是 ACE Music 的标识与品牌名；右上角的「打开 ACE Music ↗」按钮统一指向个人创作台 `https://acemusic.ai/create/`，不再在每个版本下方重复放歌曲分享链接，版本内只保留试听与状态。
 - **实时试听 → 完整录音**：生成中显示 ACE 的实时试听流；卡片通过 DSH Host 的受保护同源路由 `/api/ace-music/songs` 自动刷新，完成后切到最终音频，不残留旧的直播状态。
-- **每轮独立**：同一对话里每一轮使用播放器工具都会得到自己的卡片；重载或回放时从 `tool/result` 事件重建，历史卡片不会丢。
+- **每轮独立**：同一对话里每一轮使用播放器工具都会得到自己的卡片；重载或回放时从会话事件重建（歌曲结果、Step 开始与 Assistant 消息），历史卡片的位置与内容不会丢。
 - **原生控件**：封面、标题、模型、时长、状态标签，以及播放/暂停、进度条、音量和下载菜单都由浏览器原生 `<audio>` 控件提供。
 
 ## 安装（详细步骤）
@@ -107,7 +109,7 @@ git clone https://github.com/HeQiRuanRuan/dsh-acemusic-cmcp.git
   node test/ace-music-client-nodes.test.mjs
   ```
 
-  或 `npm test`。前者覆盖实时链接、完成后刷新、并发去重、无效 id 拒绝与授权失效；后者覆盖即时展示、每轮独立播放器、旧快照不回退，以及 `ready` 但尚未返回最终音频的情况。
+  或 `npm test`。前者覆盖实时链接、完成后刷新、并发去重、无效 id 拒绝与授权失效；后者覆盖即时展示、每轮独立播放器、生成完后定位到最终回答上方、历史回放中「先有 Step、后有歌曲结果」的顺序、旧快照不回退，以及 `ready` 但尚未返回最终音频的情况。
 
 ## 文件结构
 
@@ -117,6 +119,7 @@ git clone https://github.com/HeQiRuanRuan/dsh-acemusic-cmcp.git
 | `client.js` | 浏览器端：Chat 节点定义与播放卡片组件 |
 | `cordis.patch.yml` | DSH bundle 补丁，挂载 `ace-music-connector` 行 |
 | `assets/player-card.png` | 上面展示的真实对话播放卡片截图 |
+| `assets/player-card-placement.png` | 卡片位于最终回答上方的真实对话截图 |
 | `test/` | 离线回归测试 |
 | `README.en.md` | English README |
 
