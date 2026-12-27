@@ -4,9 +4,9 @@
 
 This connector signs in to ACE Music's official remote MCP server over OAuth (Streamable HTTP), brings the full ACE Music tool set into DSH, and renders song results as **inline playback cards** in the conversation: listen to the live stream as soon as generation starts, then let the card switch itself to the finished recording.
 
-![ACE Music inline player card in a DSH conversation: ACE Music branding at top left and an "Open ACE Music" button at top right, with two completed versions, cover art, duration, and native audio controls](assets/player-card.png)
+![ACE Music inline player card in a DSH conversation: the official ACE Music mark and brand name at top left and an "Open ACE Music" button at top right, with two completed versions, cover art, duration, and native audio controls](assets/player-card.png)
 
-*A real DSH conversation. One `create_song` call returned two versions; both appear in the same "ACE MUSIC" card and play right in the chat. The card carries the ACE Music mark and name at top left and a single "打开 ACE Music ↗" button at top right that opens the personal studio at `https://acemusic.ai/create/`; once the turn's final answer settles, the card sits above that answer.*
+*A real DSH conversation. One `create_song` call returned two versions; both appear in the same "ACE MUSIC" card and play right in the chat. The card carries the official ACE Music mark and brand name at top left (it follows DSH's light/dark theme) and a single "打开 ACE Music ↗" button at top right that opens the personal studio at `https://acemusic.ai/create/`; once the turn's final answer settles, the card sits above that answer.*
 
 *While songs are still generating, the card shows "自动刷新中" or "实时生成流". When the final recordings are ready, it switches itself to the completed versions shown above — no extra tool call needed — and moves above the turn's final answer once that answer settles.*
 
@@ -43,7 +43,7 @@ In other words, the built-in MCP connector gives you "authorization + tool calls
 - **Appears immediately** — after `create_song`, `get_song`, or `show_songs` returns songs, the player becomes a Chat node of the current turn without waiting for the turn to finish.
 - **Above the final answer** — while the turn is still working, the card stays at its first song result. Once the turn's final answer settles, the card moves just above that answer (after the process rows, before the reply), so returning to the player never means hunting through the middle of a long answer. The Chat node's `anchorSeq` targets the synthetic position before the final reply's Step: the last Step's settled Assistant message with visible text and no tool calls.
 - **Both versions together** — one `create_song` returns two versions; they are shown together in one "ACE MUSIC" card (the screenshot shows 《无聊得刚刚好》 versions A and B).
-- **One consistent entry point** — the ACE Music mark and name sit at top left; the "打开 ACE Music ↗" button at top right always opens the personal studio `https://acemusic.ai/create/`. The per-version "open in ACE Music" links are gone; each version keeps only its playback controls and status.
+- **One consistent entry point** — the official ACE Music mark and brand name sit at top left; the "打开 ACE Music ↗" button at top right always opens the personal studio `https://acemusic.ai/create/`. The per-version "open in ACE Music" links are gone; each version keeps only its playback controls and status.
 - **Live preview → final recording** — while generating, the card plays ACE's live preview stream. It refreshes automatically through the Host's authenticated same-origin route `/api/ace-music/songs`, then switches to the finished audio and clears the stale live state.
 - **One card per turn** — every turn that uses a player tool gets its own card. Reloads and replays rebuild the same nodes from session events (song results, step starts, and assistant messages), so earlier cards keep both their content and their position.
 - **Native controls** — cover, title, model, duration, status chips, plus play/pause, seek bar, volume, and the download menu from the browser's `<audio>` element.
