@@ -34,8 +34,6 @@ window.__ModuleLoader__.load({
 .ace-m-mark{display:inline-block;flex:none;width:24px;height:24px;background-color:var(--dsw-alias-label-primary,#f3f4f6);-webkit-mask:url("${ACE_MUSIC_MARK}") center/contain no-repeat;mask:url("${ACE_MUSIC_MARK}") center/contain no-repeat}
 .ace-m-brandtext{display:flex;flex-direction:column;min-width:0}
 .ace-m-kicker{font-size:15px;letter-spacing:0;font-weight:700;color:var(--dsw-alias-label-primary,#f3f4f6);line-height:1.3}
-.ace-m-headline{font-size:14px;font-weight:650;color:var(--dsw-alias-label-primary,#f3f4f6);line-height:1.4}
-.ace-m-pill{flex:none;border:1px solid var(--dsw-alias-border-l1,#353a44);border-radius:999px;padding:3px 9px;font-size:11px;color:var(--dsw-alias-label-secondary,#a4aab7);background:var(--dsw-alias-bg-layer-2,#24272e)}
 .ace-m-actions{display:flex;align-items:center;gap:8px;flex:none;min-width:0}
 .ace-m-open{flex:none;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--dsw-alias-border-l1,#353a44);border-radius:999px;padding:4px 11px;font-size:12px;line-height:1.4;font-weight:500;color:var(--dsw-alias-label-secondary,#a4aab7);background:var(--dsw-alias-bg-layer-2,#24272e);text-decoration:none;white-space:nowrap;cursor:pointer}
 .ace-m-open:hover{color:var(--dsw-alias-label-primary,#f3f4f6);background:var(--dsw-alias-bg-layer-3,#30343d);text-decoration:underline}
@@ -66,7 +64,7 @@ window.__ModuleLoader__.load({
 .ace-m-spinner{flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--dsw-alias-border-l2,#4b5261);border-top-color:var(--dsw-alias-brand-primary,#64a8ff);display:inline-block;animation:ace-m-spin .9s linear infinite}
 @keyframes ace-m-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.ace-m-spinner{animation:none}}
-@media (max-width:540px){.ace-m-art{width:56px;height:56px}.ace-m-player{padding:12px}.ace-m-head{align-items:flex-start}.ace-m-pill{display:none}}
+@media (max-width:540px){.ace-m-art{width:56px;height:56px}.ace-m-player{padding:12px}.ace-m-head{align-items:flex-start}}
 `;
 
     function formatDuration(value) {
@@ -385,20 +383,6 @@ window.__ModuleLoader__.load({
       const pendingSongs = songs.filter(needsSongRefresh);
       const waitingForAudio = pendingSongs.filter((song) => !hasAudioUrl(song));
       const failedSongs = songs.filter((song) => song && song.status === "failed");
-      const anyLive = songs.some((song) => song.live);
-      let headline = "正在准备实时播放器";
-      if (audioSongs.length > 0) {
-        headline = anyLive
-          ? `${audioSongs.length} 个版本 · 边生成边听`
-          : pendingSongs.length > 0
-            ? `${audioSongs.length} 个版本可试听 · 其余生成中`
-            : audioSongs.length > 1
-              ? `${audioSongs.length} 个版本 · 点播放直接试听`
-              : "点播放直接试听";
-      } else if (pendingSongs.length === 0) {
-        headline = "暂时没有可播放的版本";
-      }
-      const pill = anyLive ? "实时生成流" : pendingSongs.length > 0 ? "自动刷新中" : "对话内播放器";
 
       return h(
         "div",
@@ -415,13 +399,11 @@ window.__ModuleLoader__.load({
               "div",
               { className: "ace-m-brandtext" },
               h("span", { className: "ace-m-kicker" }, "ACE Music"),
-              h("span", { className: "ace-m-headline" }, headline),
             ),
           ),
           h(
             "div",
             { className: "ace-m-actions" },
-            h("span", { className: "ace-m-pill" }, pill),
             h(
               "a",
               {
