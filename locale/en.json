@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "ACE Music connector",
+    "description": "A purpose-built ACE Music MCP connector for DSH: sign in with OAuth in your browser, use ACE Music song tools, and play generated songs in an inline card in the conversation."
+  }
+}

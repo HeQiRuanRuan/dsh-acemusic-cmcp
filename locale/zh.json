@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "ACE Music 连接器",
+    "description": "自带的 ACE Music MCP 连接器：在浏览器完成 OAuth 登录，把 ACE Music 的歌曲工具接入 DSH，并在对话里直接显示可播放的歌曲卡片。"
+  }
+}

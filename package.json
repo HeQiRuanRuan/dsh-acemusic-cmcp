@@ -1,0 +1,64 @@
+{
+  "name": "dsh-acemusic-cmcp",
+  "version": "0.1.4",
+  "type": "module",
+  "description": "ACE Music connector for DeepSeek Harness: OAuth-secured official ACE Music MCP tools plus inline, auto-refreshing song player cards — the same ACE Music experience as the Codex version, inside DSH.",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "dsh-bundle",
+    "ace-music",
+    "mcp",
+    "music",
+    "oauth",
+    "inline-player"
+  ],
+  "author": "HeQiRuanRuan",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HeQiRuanRuan/dsh-acemusic-cmcp.git"
+  },
+  "homepage": "https://github.com/HeQiRuanRuan/dsh-acemusic-cmcp#readme",
+  "bugs": {
+    "url": "https://github.com/HeQiRuanRuan/dsh-acemusic-cmcp/issues"
+  },
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
+  "scripts": {
+    "test": "node test/ace-music-regression.test.mjs && node test/ace-music-client-nodes.test.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "assets",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-tool"
+      ]
+    }
+  }
+}
