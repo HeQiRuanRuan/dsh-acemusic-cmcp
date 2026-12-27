@@ -25,6 +25,19 @@ ACE Music 的 Codex / ChatGPT 版本走的是同一个官方远程 MCP 入口 `h
 
 > 工具列表来自当前连接的 ACE Music 服务器（`acemusic 1.0.0`）：`create_song`、`continue_score`、`upload_audio`、`get_skill`、`get_song`、`show_songs`、`download_song`、`list_songs`、`show_upgrade`、`get_account`，加上连接器自带的 `ace_music_status` 与 `ace_music_login`。服务端工具可能更新，以 `ace_music_status` 返回的列表为准。
 
+## 为什么不用 DSH 自带的 MCP 连接器？
+
+先说结论：**DSH 0.4 的通用 MCP 连接器可以完成授权、列出并调用 ACE Music 的工具，但接不住 ACE Music 的对话内连接方式——它拿不到播放数据，也不会画出播放卡片。**
+
+DSH 0.4.0-rc.1 的通用 MCP 连接器（`@deepseek-ai/dsh-mcp-manager` / `@deepseek-ai/dsh-mcp-client`）已经支持 Streamable HTTP 和 OAuth，能把远程服务器桥接成 `mcp__<名称>__*` 工具。但 ACE Music 的连接不只是工具调用：它把播放所需的短时音频链接放在每次 MCP 结果的 **`_meta.acemusic/player.links`** 里，并依赖宿主把结果渲染成对话内播放器。通用桥目前接不住这一层：
+
+- **`_meta` 被通用桥丢弃。** DSH 0.4.0-rc.1 的 `dsh-mcp-client` 只把 `content` 与 `structuredContent` 保留为工具规范结果（其输出 schema 为 `additionalProperties: false`）；`_meta.acemusic/player` 里的 `audio` / `live` / `cover` 短时链接不会进入工具结果，更不会进入 `tool/result` 事件的 `meta`。`structuredContent.songs` 只有标题、状态、时长和歌曲页面，无法在 DSH 里直接播放。
+- **没有对话内播放器。** 通用 MCP 工具把结果投影为普通文本；本连接器另外注册了 `conversation.chat.node` 的 keyed 渲染器 `ace-music-player`，从 `tool/result.data.meta.aceMusic.songs` 折叠出每轮独立的播放卡片——也就是截图里的「ACE MUSIC · 对话内播放器」。
+- **没有「实时流 → 完整录音」的刷新链路。** 本连接器在 `create_song` 返回后立刻调用一次 `get_song` 取得实时流，卡片再通过同源且受保护的 `/api/ace-music/songs` 路由轮询，自行从生成中的试听流切换到最终录音；通用 MCP 连接器不提供这条路由，也不会在生成一开始就把卡片挂出来。
+- **没有 DSH 原生的 `show_songs`。** ACE 上游的 `show_songs` 是给 ChatGPT 等宿主渲染卡片用的托管玩家工具；走通用 MCP 桥时它只会变成普通文本调用。本连接器用 DSH 原生实现的 `mcp__ace_music__show_songs` 取代它，可以传入歌曲 id，在任意轮次重新调出播放卡片。
+
+换句话说，自带的 MCP 连接器只能得到「授权 + 工具调用」；ACE Music 的播放数据藏在它不保留的私有元数据里。本连接器复用 DSH 的 OAuth 授权助手，但使用自己的 Streamable HTTP 客户端保住 `_meta`，再配合 DSH 的 Chat 节点和受保护的同源路由，把生成即出现、自动刷新、多轮可调回的播放体验补齐。
+
 ## 对话内播放卡片
 
 - **即时出现**：`create_song`、`get_song`、`show_songs` 返回歌曲后，播放器立刻成为当前轮次的 Chat 节点，不必等整轮回答结束。

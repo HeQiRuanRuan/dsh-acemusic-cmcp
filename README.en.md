@@ -25,6 +25,19 @@ The Codex / ChatGPT version of ACE Music uses the same official remote MCP endpo
 
 > Tools reported by the currently connected server (`acemusic 1.0.0`): `create_song`, `continue_score`, `upload_audio`, `get_skill`, `get_song`, `show_songs`, `download_song`, `list_songs`, `show_upgrade`, `get_account`, plus the connector's own `ace_music_status` and `ace_music_login`. Server tools can change; trust the list returned by `ace_music_status`.
 
+## Why not just use DSH's built-in MCP connector?
+
+The short answer: **DSH 0.4's generic MCP connector can authorize with ACE Music and call its tools, but it cannot carry ACE Music's in-conversation experience: it never receives the playback data and cannot draw the player.**
+
+DSH 0.4.0-rc.1's built-in MCP connector (`@deepseek-ai/dsh-mcp-manager` / `@deepseek-ai/dsh-mcp-client`) already supports Streamable HTTP and OAuth, and bridges remote servers as `mcp__<name>__*` tools. ACE Music's connection is more than tool calls: every MCP result carries its short-lived playback links in **`_meta.acemusic/player.links`**, and the host is expected to turn that into an inline player. The generic bridge does not carry that layer today:
+
+- **`_meta` is dropped by the generic bridge.** DSH 0.4.0-rc.1's `dsh-mcp-client` keeps only `content` and `structuredContent` as the canonical tool result (its output schema is `additionalProperties: false`). The `audio` / `live` / `cover` URLs in `_meta.acemusic/player` never reach the tool result, let alone the `meta` of a `tool/result` event. `structuredContent.songs` has only title, status, duration, and the song page — not a URL DSH can play.
+- **There is no inline player.** Generic MCP tools project their result as plain text. This connector also registers the keyed `conversation.chat.node` renderer `ace-music-player`, which folds `tool/result.data.meta.aceMusic.songs` into a player card per turn — the "ACE MUSIC · inline player" card in the screenshot.
+- **There is no live-stream → finished-recording refresh chain.** This connector calls `get_song` once right after `create_song` to obtain the live stream, and the card polls the authenticated same-origin route `/api/ace-music/songs`, switching itself from the live preview to the final recording. A generic MCP connector supplies neither that route nor the card that appears as soon as generation starts.
+- **There is no DSH-native `show_songs`.** Upstream ACE's `show_songs` is a hosted-player helper for hosts such as ChatGPT; through a generic MCP bridge it is just another text tool call. This connector replaces it with its own DSH-native `mcp__ace_music__show_songs`, which takes song ids and can bring up a player in any turn.
+
+In other words, the built-in MCP connector gives you "authorization + tool calls", while ACE Music's playback data lives in result metadata that bridge does not retain. This connector reuses DSH's OAuth authorization helper but uses its own Streamable HTTP client to keep `_meta` intact, then combines DSH's Chat nodes with an authenticated same-origin route to complete the experience: the player appears as soon as generation starts, refreshes itself, and can be recalled in later turns.
+
 ## The inline playback card
 
 - **Appears immediately** — after `create_song`, `get_song`, or `show_songs` returns songs, the player becomes a Chat node of the current turn without waiting for the turn to finish.
