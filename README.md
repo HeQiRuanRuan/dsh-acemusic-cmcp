@@ -16,7 +16,7 @@
 
 ## 为什么说和 Codex 版一样
 
-ACE Music 的 Codex / ChatGPT 版本走的是同一个官方远程 MCP 入口 `https://acemusic.ai/mcp`，用 OAuth 登录。本连接器接入的是**同一个服务、同一个 OAuth 流程、同一套工具能力**，区别在于它把整套体验带进了 DeepSeek Harness：
+ACE Music 的 Codex / ChatGPT 版本走的是同一个官方远程 MCP 入口 `https://acemusic.ai/mcp`，用 OAuth 登录（参见 [ACE Music 官方接入说明](https://acemusic.ai/zh/help/articles/connect-ace-music-to-your-ai-assistant/)）。本连接器接入的是**同一个服务、同一个 OAuth 流程、同一套工具能力**，区别在于它把整套体验带进了 DeepSeek Harness：
 
 - **同一个官方入口**：`https://acemusic.ai/mcp`，Streamable HTTP，不需要手动填写 API Key。
 - **同一组创作能力**：文字灵感生成歌曲、自定义歌词/风格/标题、乐谱续写（ACE Music v1.1 Preview）、上传音频、翻唱与 mashup 所需的技能说明和曲谱查询等，都由 ACE Music 服务端提供。

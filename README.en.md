@@ -16,7 +16,7 @@ While the songs are still generating:
 
 ## Same capabilities as the Codex version
 
-The Codex / ChatGPT version of ACE Music uses the same official remote MCP endpoint, `https://acemusic.ai/mcp`, with OAuth sign-in. This connector uses **the same service, the same OAuth flow, and the same tool capabilities**, and brings that whole experience into DeepSeek Harness:
+The Codex / ChatGPT version of ACE Music uses the same official remote MCP endpoint, `https://acemusic.ai/mcp`, with OAuth sign-in (see [ACE Music's official connection guide](https://acemusic.ai/help/articles/connect-ace-music-to-your-ai-assistant/)). This connector uses **the same service, the same OAuth flow, and the same tool capabilities**, and brings that whole experience into DeepSeek Harness:
 
 - **Same official endpoint** — `https://acemusic.ai/mcp`, Streamable HTTP; no manual API key.
 - **Same creation capabilities** — idea-to-song, custom lyrics/style/title, score continuation (ACE Music v1.1 Preview), audio upload, plus the skill guides and score lookups needed for covers and mashups; all provided by the ACE Music server.
