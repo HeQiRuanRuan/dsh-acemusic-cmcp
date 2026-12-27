@@ -1,0 +1,47 @@
+pair,group,orderPosition,ok,primaryMs,applyCallReturnMs,backgroundConnectedMs,fetchAtPrimary,fetchAtConnected,toolCount,note
+1,baseline,1,true,1099.102,3.139,1101.962,3,3,10,live
+1,optimized,2,true,2.257,1.722,926.783,0,3,10,cache-warm
+2,optimized,1,true,3.379,2.858,959.17,0,3,10,cache-warm
+2,baseline,2,true,861.294,2.075,863.346,3,3,10,live
+3,baseline,1,true,836.167,2.253,842.35,3,3,10,live
+3,optimized,2,true,2.327,1.831,1298.659,0,3,10,cache-warm
+4,optimized,1,true,3.082,2.336,841.402,0,3,10,cache-warm
+4,baseline,2,true,912.5,2.477,914.948,3,3,10,live
+5,baseline,1,true,868.591,2.976,870.565,3,3,10,live
+5,optimized,2,true,3.354,2.759,917.957,0,3,10,cache-warm
+6,optimized,1,true,2.976,2.559,899.562,0,3,10,cache-warm
+6,baseline,2,true,847.901,2.493,850.169,3,3,10,live
+7,baseline,1,true,1328.572,3.329,1330.293,3,3,10,live
+7,optimized,2,true,3.574,2.988,923.254,0,3,10,cache-warm
+8,optimized,1,true,2.356,1.851,869.244,0,3,10,cache-warm
+8,baseline,2,true,920.442,2.763,922.944,3,3,10,live
+9,baseline,1,true,897.011,4.075,899.022,3,3,10,live
+9,optimized,2,true,4.554,3.295,948.952,0,3,10,cache-warm
+10,optimized,1,true,2.572,2.094,980.559,0,3,10,cache-warm
+10,baseline,2,true,959.577,3.387,962.645,3,3,10,live
+11,baseline,1,true,870.825,3.196,873.758,3,3,10,live
+11,optimized,2,true,2.992,2.342,2694.662,0,3,10,cache-warm
+12,optimized,1,true,2.758,2.12,2594.889,0,3,10,cache-warm
+12,baseline,2,true,2386.468,3.507,2388.666,3,3,10,live
+13,baseline,1,true,1005.802,3.656,1009.461,3,3,10,live
+13,optimized,2,true,4.307,3.882,894.887,0,3,10,cache-warm
+14,optimized,1,true,2.081,1.652,915.192,0,3,10,cache-warm
+14,baseline,2,true,975.65,2.632,978.938,3,3,10,live
+15,baseline,1,true,911.067,3.944,912.71,3,3,10,live
+15,optimized,2,true,2.79,2.315,877.188,0,3,10,cache-warm
+16,optimized,1,true,5.429,4.892,917.072,0,3,10,cache-warm
+16,baseline,2,true,961.604,4.405,963.664,3,3,10,live
+17,baseline,1,true,928.152,2.233,931.882,3,3,10,live
+17,optimized,2,true,5.946,5.143,1017.863,0,3,10,cache-warm
+18,optimized,1,true,3.324,2.842,942.57,0,3,10,cache-warm
+18,baseline,2,true,922.125,4.962,924.632,3,3,10,live
+19,baseline,1,true,1174.288,3.931,1181.622,3,3,10,live
+19,optimized,2,true,4.152,2.276,939.737,0,3,10,cache-warm
+20,optimized,1,true,2.686,1.928,845.718,0,3,10,cache-warm
+20,baseline,2,true,871.478,1.803,874.268,3,3,10,live
+-,optimized-skill,1,true,385.151,,,1,,,get_skill name=score-format call=1 textChars=4254
+-,optimized-skill,2,true,0.041,,,0,,,get_skill name=score-format call=2 textChars=4254
+-,optimized-skill,3,true,0.022,,,0,,,get_skill name=score-format call=3 textChars=4254
+-,optimized-skill,1,true,324.12,,,1,,,get_skill name=lyrics call=1 textChars=5211
+-,optimized-skill,2,true,0.041,,,0,,,get_skill name=lyrics call=2 textChars=5211
+-,optimized-skill,3,true,0.026,,,0,,,get_skill name=lyrics call=3 textChars=5211

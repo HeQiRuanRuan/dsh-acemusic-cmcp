@@ -1,0 +1,511 @@
+{
+  "benchmark": "ace-music-optimized-player-latency-model",
+  "schemaVersion": 3,
+  "task": "task-9",
+  "kind": "MODEL (calibrated with the SAME measured per-request RTT as the baseline model); NOT a browser end-to-end measurement",
+  "status": "ok",
+  "startedAt": "2026-12-27T13:32:25.039Z",
+  "finishedAt": "2026-12-27T13:32:25.600Z",
+  "inputs": {
+    "primaryDMs": 309.212,
+    "cachedRouteHitMs": 0.085,
+    "DSource": "bench-results/latency-model.json inputs.primaryDMs / inputs.cachedRouteHitMs (from real plugin-e2e route measurements)",
+    "trialSettings": {
+      "trials": 20000,
+      "horizonMs": 30000,
+      "seed": 20261227,
+      "rateTrials": 300,
+      "rateHorizonMs": 60000,
+      "jitter": false
+    }
+  },
+  "sourceEvidence": {
+    "baselineClientSha256": "3d064ac18d786b5eebb6e4a5942f78820e8b312dfeb0f9c1359a0bde8b841e3f",
+    "baselineIndexSha256": "fa24e8fde7cbdcbe16db5c641ed6f3edc4b808ce822b7a0bec8ad816ed30441e",
+    "optimizedClientSha256": "f72763100b9e7b360f5ae1c69cd0fff2d8fc1bbc3f3d3e144759dc67dc96de86",
+    "optimizedIndexSha256": "8ee7d48114e3e6b0d997adce37181b90b35903fc1fbd283db696db110ac2f499",
+    "oldHasRememberRefreshSnapshot": false,
+    "oldHasRateLimiter": false,
+    "newClientFreshLine": 347,
+    "newClientFirstPollLine": 31,
+    "newClientIntervalLine": 32,
+    "newClientRateLimitBranchLine": 354,
+    "newClientRetryAfterLine": 373,
+    "newClientRateLimitedNextDelayLine": null,
+    "newHostFreshLine": 1258,
+    "newHostCacheBypassLine": 1211,
+    "newHostMinIntervalConstLine": 38,
+    "newHostMinIntervalUseLine": 442,
+    "newHostBudgetUseLine": 446,
+    "newHostFallbackAgeLine": 1217,
+    "newHostToolsCallCountLine": 729,
+    "newHostRememberSnapshotCalls": 5,
+    "newClientSendsFresh": true,
+    "newHostHonorsFresh": true,
+    "optimizedSourceMatchesFrozen": true
+  },
+  "constants": {
+    "old": {
+      "firstMs": 2500,
+      "intervalMs": 5000,
+      "errorMinMs": 2500,
+      "maxIntervalMs": 20000,
+      "cacheTtlMs": 2000
+    },
+    "new": {
+      "firstMs": 400,
+      "intervalMs": 1500,
+      "errorMinMs": 2500,
+      "maxIntervalMs": 20000,
+      "cacheTtlMs": 2000,
+      "fallbackMaxAgeMs": 15000,
+      "budget": 36,
+      "windowMs": 60000,
+      "minRefreshIntervalMs": 1667
+    }
+  },
+  "models": {
+    "old": {
+      "label": "baseline client.js/index.js (2.5 s first, 5 s interval, no seeding, no limiter)",
+      "constants": {
+        "firstMs": 2500,
+        "intervalMs": 5000,
+        "errorMinMs": 2500,
+        "maxIntervalMs": 20000,
+        "cacheTtlMs": 2000
+      }
+    },
+    "new": {
+      "label": "final optimized client.js/index.js (0.4 s first, 1.5 s interval, seeded first-poll cache, smoothed 1667 ms refresh spacing + 36/60 s budget, 15 s fallback cap)",
+      "constants": {
+        "firstMs": 400,
+        "intervalMs": 1500,
+        "errorMinMs": 2500,
+        "maxIntervalMs": 20000,
+        "cacheTtlMs": 2000,
+        "fallbackMaxAgeMs": 15000,
+        "budget": 36,
+        "windowMs": 60000,
+        "minRefreshIntervalMs": 1667
+      }
+    }
+  },
+  "singleCardAnalytic": {
+    "old": {
+      "firstMs": 2500,
+      "intervalMs": 5000,
+      "firstCheckWindowMeanMs": 1559.212,
+      "firstCheckWindowMaxMs": 2809.212,
+      "steadyMeanOptimisticMs": 2654.606,
+      "steadyMeanConservativeMs": 2963.818,
+      "worstOptimisticMs": 5309.212,
+      "worstConservativeMs": 5618.424
+    },
+    "new": {
+      "firstMs": 400,
+      "intervalMs": 1500,
+      "firstUsefulPollStartSeededMs": 1900.085,
+      "firstCheckWindowSeededMeanMs": 1259.255,
+      "firstCheckWindowSeededMaxMs": 2209.297,
+      "firstCheckWindowEmptyMeanMs": 509.212,
+      "firstCheckWindowEmptyMaxMs": 709.212,
+      "steadyMeanOptimisticMs": 904.606,
+      "steadyMeanConservativeMs": 1213.818,
+      "worstOptimisticMs": 1809.212,
+      "worstConservativeMs": 2118.424,
+      "singleCardLimiterNote": "Single card refresh starts are 1809.212 ms apart (> 1667 ms min spacing) and ~33.16/min (< 36/min budget): the smoothed limiter does not bind for one isolated card."
+    },
+    "speedup": {
+      "steadyMeanOptimistic": 2.93,
+      "steadyMeanConservative": 2.44,
+      "worstOptimistic": 2.93,
+      "worstConservative": 2.65
+    }
+  },
+  "scenarios": [
+    {
+      "id": "single_card",
+      "label": "单卡片（不同 id 基线）",
+      "cards": 1,
+      "agentPerMinute": 0,
+      "old": {
+        "latency": {
+          "trials": 20000,
+          "observations": 20000,
+          "undetected": 0,
+          "meanMs": 2585.025,
+          "medianMs": 2496.946,
+          "p95Ms": 5053.505,
+          "maxMs": 5309.05,
+          "meanUpstreamFetchesPerTrial": 3.786,
+          "meanRateLimitedCachedPerTrial": 0,
+          "meanRateLimited429PerTrial": 0,
+          "maxRefreshGapMs": 5309.212,
+          "maxPollGapMs": 5309.212,
+          "maxFirstRefreshWaitMs": 2500,
+          "maxStaleSnapshotAgeMs": 0,
+          "maxCacheAgeServedMs": 0,
+          "maxRetryWaitMs": 0
+        },
+        "rate": {
+          "trials": 300,
+          "horizonMs": 60000,
+          "refreshFetchesPerMinute": 11,
+          "rateLimitedCachedPerMinute": 0,
+          "rateLimited429PerMinute": 0,
+          "maxRefreshGapMs": 5309.212,
+          "maxPollGapMs": 5309.212,
+          "maxFirstRefreshWaitMs": 2500,
+          "maxStaleSnapshotAgeMs": 0,
+          "maxCacheAgeServedMs": 0,
+          "maxRetryWaitMs": 0
+        }
+      },
+      "new": {
+        "latency": {
+          "trials": 20000,
+          "observations": 20000,
+          "undetected": 0,
+          "meanMs": 924.637,
+          "medianMs": 929.466,
+          "p95Ms": 1743.051,
+          "maxMs": 2208.973,
+          "meanUpstreamFetchesPerTrial": 8.582,
+          "meanRateLimitedCachedPerTrial": 0,
+          "meanRateLimited429PerTrial": 0,
+          "maxRefreshGapMs": 1809.212,
+          "maxPollGapMs": 1809.212,
+          "maxFirstRefreshWaitMs": 1900.085,
+          "maxStaleSnapshotAgeMs": 0,
+          "maxCacheAgeServedMs": 0,
+          "maxRetryWaitMs": 0
+        },
+        "rate": {
+          "trials": 300,
+          "horizonMs": 60000,
+          "refreshFetchesPerMinute": 33,
+          "rateLimitedCachedPerMinute": 0,
+          "rateLimited429PerMinute": 0,
+          "maxRefreshGapMs": 1809.212,
+          "maxPollGapMs": 1809.212,
+          "maxFirstRefreshWaitMs": 1900.085,
+          "maxStaleSnapshotAgeMs": 0,
+          "maxCacheAgeServedMs": 0,
+          "maxRetryWaitMs": 0
+        }
+      },
+      "speedupMean": 2.8,
+      "speedupP95": 2.9,
+      "note": "Old reference: baseline 1 independent card(s), different ids, no limiter. New: final optimized code, smoothed refresh limiter (min start spacing 1667 ms, 36/60000 ms budget), fallback cache <= 15000 ms, seeded first-poll cache."
+    },
+    {
+      "id": "two_cards_diff_ids",
+      "label": "2 卡片，不同 id",
+      "cards": 2,
+      "agentPerMinute": 0,
+      "old": {
+        "latency": {
+          "trials": 20000,
+          "observations": 40000,
+          "undetected": 0,
+          "meanMs": 2593.751,
+          "medianMs": 2507.858,
+          "p95Ms": 5055.774,
+          "maxMs": 5309.163,
+          "meanUpstreamFetchesPerTrial": 7.592,
+          "meanRateLimitedCachedPerTrial": 0,
+          "meanRateLimited429PerTrial": 0,
+          "maxRefreshGapMs": 5309.212,
+          "maxPollGapMs": 5309.212,
+          "maxFirstRefreshWaitMs": 2500,
+          "maxStaleSnapshotAgeMs": 0,
+          "maxCacheAgeServedMs": 0,
+          "maxRetryWaitMs": 0
+        },
+        "rate": {
+          "trials": 300,
+          "horizonMs": 60000,
+          "refreshFetchesPerMinute": 21.85,
+          "rateLimitedCachedPerMinute": 0,
+          "rateLimited429PerMinute": 0,
+          "maxRefreshGapMs": 5309.212,
+          "maxPollGapMs": 5309.212,
+          "maxFirstRefreshWaitMs": 2500,
+          "maxStaleSnapshotAgeMs": 0,
+          "maxCacheAgeServedMs": 0,
+          "maxRetryWaitMs": 0
+        }
+      },
+      "new": {
+        "latency": {
+          "trials": 20000,
+          "observations": 40000,
+          "undetected": 0,
+          "meanMs": 1517.445,
+          "medianMs": 1253.315,
+          "p95Ms": 3339.019,
+          "maxMs": 11298.685,
+          "meanUpstreamFetchesPerTrial": 12.025,
+          "meanRateLimitedCachedPerTrial": 6.83,
+          "meanRateLimited429PerTrial": 0,
+          "maxRefreshGapMs": 3476.293,
+          "maxPollGapMs": 1809.212,
+          "maxFirstRefreshWaitMs": 11067.298,
+          "maxStaleSnapshotAgeMs": 9400.51,
+          "maxCacheAgeServedMs": 9400.51,
+          "maxRetryWaitMs": 1666.996
+        },
+        "rate": {
+          "trials": 300,
+          "horizonMs": 60000,
+          "refreshFetchesPerMinute": 35,
+          "rateLimitedCachedPerMinute": 34.93,
+          "rateLimited429PerMinute": 0,
+          "maxRefreshGapMs": 3475.429,
+          "maxPollGapMs": 1809.212,
+          "maxFirstRefreshWaitMs": 11067.223,
+          "maxStaleSnapshotAgeMs": 9400.51,
+          "maxCacheAgeServedMs": 9400.51,
+          "maxRetryWaitMs": 1666.628
+        }
+      },
+      "speedupMean": 1.71,
+      "speedupP95": 1.51,
+      "note": "Old reference: baseline 2 independent card(s), different ids, no limiter. New: final optimized code, smoothed refresh limiter (min start spacing 1667 ms, 36/60000 ms budget), fallback cache <= 15000 ms, seeded first-poll cache."
+    },
+    {
+      "id": "three_cards_diff_ids",
+      "label": "3 卡片，不同 id",
+      "cards": 3,
+      "agentPerMinute": 0,
+      "old": {
+        "latency": {
+          "trials": 20000,
+          "observations": 60000,
+          "undetected": 0,
+          "meanMs": 2584.333,
+          "medianMs": 2491.137,
+          "p95Ms": 5059.131,
+          "maxMs": 5309,
+          "meanUpstreamFetchesPerTrial": 11.376,
+          "meanRateLimitedCachedPerTrial": 0,
+          "meanRateLimited429PerTrial": 0,
+          "maxRefreshGapMs": 5309.212,
+          "maxPollGapMs": 5309.212,
+          "maxFirstRefreshWaitMs": 2500,
+          "maxStaleSnapshotAgeMs": 0,
+          "maxCacheAgeServedMs": 0,
+          "maxRetryWaitMs": 0
+        },
+        "rate": {
+          "trials": 300,
+          "horizonMs": 60000,
+          "refreshFetchesPerMinute": 32.69,
+          "rateLimitedCachedPerMinute": 0,
+          "rateLimited429PerMinute": 0,
+          "maxRefreshGapMs": 5309.212,
+          "maxPollGapMs": 5309.212,
+          "maxFirstRefreshWaitMs": 2500,
+          "maxStaleSnapshotAgeMs": 0,
+          "maxCacheAgeServedMs": 0,
+          "maxRetryWaitMs": 0
+        }
+      },
+      "new": {
+        "latency": {
+          "trials": 20000,
+          "observations": 60000,
+          "undetected": 0,
+          "meanMs": 2599.677,
+          "medianMs": 1589.486,
+          "p95Ms": 9782.186,
+          "maxMs": 32461.174,
+          "meanUpstreamFetchesPerTrial": 13.949,
+          "meanRateLimitedCachedPerTrial": 16.214,
+          "meanRateLimited429PerTrial": 0.788,
+          "maxRefreshGapMs": 30007.53,
+          "maxPollGapMs": 1809.212,
+          "maxFirstRefreshWaitMs": 33548.419,
+          "maxStaleSnapshotAgeMs": 14999.532,
+          "maxCacheAgeServedMs": 14999.532,
+          "maxRetryWaitMs": 1667
+        },
+        "rate": {
+          "trials": 300,
+          "horizonMs": 60000,
+          "refreshFetchesPerMinute": 35,
+          "rateLimitedCachedPerMinute": 46.28,
+          "rateLimited429PerMinute": 23.56,
+          "maxRefreshGapMs": 3476.146,
+          "maxPollGapMs": 1809.212,
+          "maxFirstRefreshWaitMs": 18707.262,
+          "maxStaleSnapshotAgeMs": 14973.826,
+          "maxCacheAgeServedMs": 14973.826,
+          "maxRetryWaitMs": 1667
+        }
+      },
+      "speedupMean": 0.99,
+      "speedupP95": 0.52,
+      "note": "Old reference: baseline 3 independent card(s), different ids, no limiter. New: final optimized code, smoothed refresh limiter (min start spacing 1667 ms, 36/60000 ms budget), fallback cache <= 15000 ms, seeded first-poll cache."
+    },
+    {
+      "id": "two_cards_diff_ids_agent6",
+      "label": "2 卡片不同 id + 6 次/分 Agent 工具调用",
+      "cards": 2,
+      "agentPerMinute": 6,
+      "old": {
+        "latency": {
+          "trials": 20000,
+          "observations": 40000,
+          "undetected": 0,
+          "meanMs": 2593.751,
+          "medianMs": 2507.858,
+          "p95Ms": 5055.774,
+          "maxMs": 5309.163,
+          "meanUpstreamFetchesPerTrial": 7.592,
+          "meanRateLimitedCachedPerTrial": 0,
+          "meanRateLimited429PerTrial": 0,
+          "maxRefreshGapMs": 5309.212,
+          "maxPollGapMs": 5309.212,
+          "maxFirstRefreshWaitMs": 2500,
+          "maxStaleSnapshotAgeMs": 0,
+          "maxCacheAgeServedMs": 0,
+          "maxRetryWaitMs": 0
+        },
+        "rate": {
+          "trials": 300,
+          "horizonMs": 60000,
+          "refreshFetchesPerMinute": 21.85,
+          "rateLimitedCachedPerMinute": 0,
+          "rateLimited429PerMinute": 0,
+          "maxRefreshGapMs": 5309.212,
+          "maxPollGapMs": 5309.212,
+          "maxFirstRefreshWaitMs": 2500,
+          "maxStaleSnapshotAgeMs": 0,
+          "maxCacheAgeServedMs": 0,
+          "maxRetryWaitMs": 0
+        }
+      },
+      "new": {
+        "latency": {
+          "trials": 20000,
+          "observations": 40000,
+          "undetected": 0,
+          "meanMs": 1526.897,
+          "medianMs": 1258.644,
+          "p95Ms": 3397.178,
+          "maxMs": 11242.238,
+          "meanUpstreamFetchesPerTrial": 11.994,
+          "meanRateLimitedCachedPerTrial": 6.793,
+          "meanRateLimited429PerTrial": 0,
+          "maxRefreshGapMs": 3476.297,
+          "maxPollGapMs": 1809.212,
+          "maxFirstRefreshWaitMs": 11067.585,
+          "maxStaleSnapshotAgeMs": 9400.51,
+          "maxCacheAgeServedMs": 9400.51,
+          "maxRetryWaitMs": 1667
+        },
+        "rate": {
+          "trials": 300,
+          "horizonMs": 60000,
+          "refreshFetchesPerMinute": 30.79,
+          "rateLimitedCachedPerMinute": 31.8,
+          "rateLimited429PerMinute": 0,
+          "maxRefreshGapMs": 3476.216,
+          "maxPollGapMs": 1809.212,
+          "maxFirstRefreshWaitMs": 11061.863,
+          "maxStaleSnapshotAgeMs": 9400.51,
+          "maxCacheAgeServedMs": 9400.51,
+          "maxRetryWaitMs": 10000
+        }
+      },
+      "speedupMean": 1.7,
+      "speedupP95": 1.49,
+      "note": "Old reference: baseline 2 independent card(s), different ids, no limiter + 6 agent calls/min (shared 36/60 s budget). New: final optimized code, smoothed refresh limiter (min start spacing 1667 ms, 36/60000 ms budget), fallback cache <= 15000 ms, seeded first-poll cache."
+    }
+  ],
+  "keyFindings": [
+    "Single card: old mean 2585.025 ms → new 924.637 ms (2.8× mean, P95 2.9×); analytic steady-state 2.93× optimistic / 2.44× conservative. Still in the expected ~2.4–2.9× range; the limiter does not bind for one isolated card.",
+    "2 cards, different ids: old mean 2593.751 ms → new 1517.445 ms (1.71× mean, P95 1.51×). The earlier task-4 \"2 cards still ~2.9×\" figure was for two cards sharing the same ids (shared cache/in-flight) and is NOT valid here; different-id cards only share the global refresh limiter.",
+    "3 cards, different ids: old mean 2584.333 ms → new 2599.677 ms (0.99× mean, P95 0.52×). Per-card refresh rate is capped near 36/3 = 12/min by the smoothed limiter.",
+    "2 cards different ids + 6 agent tool calls/min: old reference mean 2593.751 ms → new 1526.897 ms (1.7×). Agent calls share the 36/60 s tools/call budget with refresh, reducing refresh headroom.",
+    "Black-window check (new, constant measured D): single card max refresh-start gap 1809.212 ms (limiter never binds). 2 cards different ids: steady pacing keeps max refresh-start gap at 3476.293 ms and the oldest fallback snapshot at 9400.51 ms (< 15000 cap), 0 429/trial — no window-rollover stall; however the startup phase collision pushed the second card's first refresh wait to up to 11067.298 ms (tail; mean still 1517.445 ms). 3 cards different ids: the shared 36/min budget leaves ~12 refreshes/min per card; max refresh-start gap 30007.53 ms, oldest snapshot 14999.532 ms, and 429 responses when a starved card's cache exceeds 15 s (23.56/min continuous, 0.788/trial) — smoothing removes the old single-burst-then-rollover stall for 1–2 cards, but 3 different-id cards still show long tails / retry starvation; the constant-D model can phase-lock, so see jitterSensitivity injected after this run (jittered sensitivity run)."
+  ],
+  "assumptions": [
+    "T = time ACE makes a song ready with a final audio link, measured from that card's mount; external and modeled uniform over the horizon. Each card has its own independent song/completion time T_i = mountOffset + U(0, horizon). Same RNG seeds structure across old/new; different seeds per scenario.",
+    "Cards in multi-card scenarios watch DIFFERENT ids: no shared 2 s cache entry, no in-flight joining across cards. Each card has its own 2 s cache, seeded at its mount by its own get_song/show_songs/create_song-hydration result (new) and refreshed by its own successful refresh calls.",
+    "Old baseline: no cache seeding, no limiter; first poll 2500 ms, next poll 5000 ms after each response; own cache younger than 2 s is eligible but polling interval 5000+D is always longer than 2 s, so old cards effectively always fetch upstream. Old cards do not affect each other.",
+    "New optimized (typical pending card): first poll at 400 ms with fresh:false hits the card's own seeded snapshot (age ~400 ms < 2 s), so the first fresh:true upstream poll starts at 400 + D_hit + 1500 ≈ 1900 ms; then every 1500 + D unless the limiter blocks.",
+    "New limiter: refresh upstream starts must be >= 1667 ms apart globally (lastRefreshCallAt); the trailing 60 s window may contain at most 36 tools/call attempts total, counting refresh get_song starts AND other tools/call attempts (create_song, get_skill, retries, simulated 6/min agent calls). When blocked, retryAfterMs = clamp(wait, 500, 10000). With a card cache at most 15 s old, the route returns 200 rateLimited + cached songs; otherwise 429 rate-limited (still with retryAfterMs). The client sets nextDelay = max(1500, min(retryAfterMs, 20000)) and firstRequest=false on any rateLimited response.",
+    "429 is handled through the client rateLimited branch (not the generic error backoff); generic network/502 errors would use nextDelay = min(max(nextDelay*2, 2500), 20000) — not modeled here because the simulated upstream calls succeed.",
+    "Agent tool calls at 6/min are scheduled at a random phase every 10 s and consume the 36/60 s tools/call budget; they do not update lastRefreshCallAt (only refresh starts do).",
+    "Browser-to-Host HTTP transport, auth middleware, React scheduling/paint, audio buffering and real user timing are not measured; D and D_hit are taken from the baseline real route benchmark and assumed unchanged by the optimization."
+  ],
+  "limitations": [
+    "MODEL, not a browser end-to-end measurement. T (ACE generation completion) is external and modeled uniform; real generation durations vary per song.",
+    "Multi-card scenarios use different ids by requirement (task-9); same-id sharing is not modeled here (task-4 covered two same-id cards with the older limiter).",
+    "The 60 s budget in the model starts empty at t=0 for each trial; a real DSH process may already have other tool calls in the trailing window, which would make the limiter bind earlier. The 6-agent-calls/min scenario partially covers this.",
+    "Latency trials use constant D/D_hit (measured medians); network jitter (P95 D 792 ms) would shift all latency numbers but not the limiter ordering. Monte Carlo keeps the same seeds for old/new within a scenario.",
+    "Constant D makes the multi-card retry phases deterministic and can produce phase-locking (especially the 3-card starvation/429 tail). jitterSensitivity (injected by the benchmark driver from a separate 5,000-trial run with per-poll D × U(0.75,1.25)) is reported alongside the constant-D numbers; the direction (2-card ~1.7×, 3-card near/below baseline) holds, while exact worst-case gaps/tails are sensitive to jitter.",
+    "The stale snapshot age is the age of the cached fallback entry when served (request start − cache fill); it is capped at 15 s by index.js, after which 429 is returned. The model reports the observed maximum, not a guarantee under other loads.",
+    "Only refresh get_song fetches and simulated agent calls are counted; initialize/tools/list are outside the limiter window (noteUpstreamCall is only for tools/call)."
+  ],
+  "jitterSensitivity": {
+    "note": "Sensitivity run: same model, 5,000 latency trials / 100 rate trials, each upstream refresh duration = D × U(0.75,1.25) to break deterministic phase-locking. Not the primary constant-D numbers, but shows tail sensitivity.",
+    "settings": {
+      "trials": 5000,
+      "rateTrials": 100,
+      "jitter": "D × U(0.75,1.25)"
+    },
+    "scenarios": {
+      "single_card": {
+        "meanMs": 937.572,
+        "p95Ms": 1745.955,
+        "maxMs": 2275.568,
+        "speedupMean": 2.76,
+        "speedupP95": 2.89,
+        "maxRefreshGapMs": 1886.507,
+        "maxFirstRefreshWaitMs": 1900.085,
+        "maxStaleSnapshotAgeMs": 0,
+        "rateLimited429PerMinute": 0,
+        "refreshFetchesPerMinute": 32.82
+      },
+      "two_cards_diff_ids": {
+        "meanMs": 1523.03,
+        "p95Ms": 3384.703,
+        "maxMs": 11175.608,
+        "speedupMean": 1.71,
+        "speedupP95": 1.5,
+        "maxRefreshGapMs": 3549.824,
+        "maxFirstRefreshWaitMs": 12562.345,
+        "maxStaleSnapshotAgeMs": 10900.595,
+        "rateLimited429PerMinute": 0,
+        "refreshFetchesPerMinute": 35
+      },
+      "three_cards_diff_ids": {
+        "meanMs": 2266.681,
+        "p95Ms": 7109.77,
+        "maxMs": 24419.548,
+        "speedupMean": 1.15,
+        "speedupP95": 0.71,
+        "maxRefreshGapMs": 23339.19,
+        "maxFirstRefreshWaitMs": 29103.146,
+        "maxStaleSnapshotAgeMs": 14969.562,
+        "rateLimited429PerMinute": 0.64,
+        "refreshFetchesPerMinute": 35
+      },
+      "two_cards_diff_ids_agent6": {
+        "meanMs": 1516.318,
+        "p95Ms": 3352.391,
+        "maxMs": 11263.789,
+        "speedupMean": 1.71,
+        "speedupP95": 1.51,
+        "maxRefreshGapMs": 3546.167,
+        "maxFirstRefreshWaitMs": 12565.958,
+        "maxStaleSnapshotAgeMs": 10900.595,
+        "rateLimited429PerMinute": 0,
+        "refreshFetchesPerMinute": 30.79
+      }
+    }
+  }
+}

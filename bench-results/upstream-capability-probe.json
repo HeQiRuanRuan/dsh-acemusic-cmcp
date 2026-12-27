@@ -1,0 +1,79 @@
+{
+  "benchmark": "ace-music-upstream-capability-probe",
+  "schemaVersion": 1,
+  "startedAt": "2026-12-27T13:23:19.102Z",
+  "endpoint": "https://acemusic.ai/mcp",
+  "method": "Read-only MCP initialize → notifications/initialized → tools/list → tools/call get_song → optional GET text/event-stream. No write tools.",
+  "writeToolsCalled": false,
+  "result": {
+    "initialize": {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "elapsedMs": 1709.055,
+      "protocolVersion": "2025-06-18",
+      "serverInfo": {
+        "name": "acemusic",
+        "title": "ACE Music",
+        "version": "1.0.0",
+        "websiteUrl": "https://acemusic.ai"
+      },
+      "capabilities": {
+        "tools": {
+          "listChanged": false
+        },
+        "resources": {
+          "listChanged": false
+        }
+      },
+      "sessionIdHeaderPresent": false,
+      "toolsListChanged": false,
+      "resourcesListChanged": false
+    },
+    "notificationsInitialized": {
+      "status": 202,
+      "contentType": "application/json; charset=utf-8"
+    },
+    "toolsList": {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "elapsedMs": 787.468,
+      "etag": null,
+      "lastModified": null,
+      "cacheControl": "no-store",
+      "nextCursor": null,
+      "tools": [
+        "create_song",
+        "continue_score",
+        "upload_audio",
+        "get_skill",
+        "get_song",
+        "show_songs",
+        "download_song",
+        "list_songs",
+        "show_upgrade",
+        "get_account"
+      ],
+      "bytes": 13337
+    },
+    "getSong": {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "elapsedMs": 986.393,
+      "isError": null,
+      "structuredSongCount": 1,
+      "hasPlayerMeta": true
+    },
+    "getSseChannel": {
+      "status": 405,
+      "contentType": "application/json; charset=utf-8",
+      "elapsedMs": 2172.028,
+      "firstChunk": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32000,\"message\":\"POST only (no SSE stream here)\"}}"
+    }
+  },
+  "limitations": [
+    "A 405 on GET means this deployment exposes no optional server→client SSE stream. The connector cannot rely on completion notifications and must poll get_song.",
+    "One probe on one machine/time window; upstream behavior can change."
+  ],
+  "finishedAt": "2026-12-27T13:23:25.393Z",
+  "status": "ok"
+}

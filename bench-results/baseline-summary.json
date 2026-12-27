@@ -1,0 +1,622 @@
+{
+  "benchmark": "ace-music-connector-performance-baseline",
+  "schemaVersion": 1,
+  "status": "ok",
+  "generatedAt": "2026-12-27T13:04:11.127Z",
+  "baseline": {
+    "gitHead": "a5ced74944f6f977d571f4e47010c5fc49bd4a97",
+    "currentGitHead": "a5ced74944f6f977d571f4e47010c5fc49bd4a97",
+    "packageVersion": "0.1.5",
+    "branch": "main",
+    "capturedAt": "2026-12-27T20:54:34.6385146+08:00",
+    "indexJsSha256": "fa24e8fde7cbdcbe16db5c641ed6f3edc4b808ce822b7a0bec8ad816ed30441e",
+    "clientJsSha256": "3d064ac18d786b5eebb6e4a5942f78820e8b312dfeb0f9c1359a0bde8b841e3f",
+    "snapshotIndexSha256": "fa24e8fde7cbdcbe16db5c641ed6f3edc4b808ce822b7a0bec8ad816ed30441e",
+    "snapshotClientSha256": "3d064ac18d786b5eebb6e4a5942f78820e8b312dfeb0f9c1359a0bde8b841e3f",
+    "trackedSourcesUnchanged": true,
+    "trackedChangesNow": [],
+    "trackedSourcesUnchangedNow": true,
+    "note": "Only bench/ and bench-results/ were added; index.js, client.js, test/, package.json, README and cordis.patch.yml were not modified."
+  },
+  "labels": {
+    "live": "MEASURED — real network to https://acemusic.ai/mcp with the real DSH credential; every POST has a 30 s timeout; serial.",
+    "plugin": "MEASURED — real baseline plugin code (index.js@HEAD) imported read-only, real network, real credential file, minimal fake DSH ctx; refresh-route handler invoked in-process (no DSH HTTP/auth/browser layer).",
+    "local": "MEASURED — single-process Node.js local operations; pure functions extracted verbatim from index.js@HEAD; publish/credential-read as exact-operation equivalents.",
+    "latencyModel": "MODEL — calibrated with the measured per-request route latency D; not a browser end-to-end measurement. T (ACE generation completion time) is external and modeled as uniform."
+  },
+  "headline": {
+    "live": {
+      "freshSession": {
+        "initializeMs": {
+          "n": 20,
+          "medianMs": 412.843,
+          "p95Ms": 882.865,
+          "p95LinearMs": 883.927,
+          "minMs": 263.802,
+          "maxMs": 904.107,
+          "meanMs": 451.97,
+          "stdevMs": 167.902
+        },
+        "notificationsInitializedMs": {
+          "n": 20,
+          "medianMs": 284.308,
+          "p95Ms": 671.829,
+          "p95LinearMs": 676.027,
+          "minMs": 254.366,
+          "maxMs": 755.799,
+          "meanMs": 338.945,
+          "stdevMs": 134.188
+        },
+        "toolsListMs": {
+          "n": 20,
+          "medianMs": 744.936,
+          "p95Ms": 1470.695,
+          "p95LinearMs": 1589.002,
+          "minMs": 380.944,
+          "maxMs": 3836.842,
+          "meanMs": 979.924,
+          "stdevMs": 745.928
+        },
+        "getSongMs": {
+          "n": 20,
+          "medianMs": 425.269,
+          "p95Ms": 845.603,
+          "p95LinearMs": 866.52,
+          "minMs": 259.498,
+          "maxMs": 1263.948,
+          "meanMs": 538.639,
+          "stdevMs": 247.203
+        },
+        "roundTotalMs": {
+          "n": 20,
+          "medianMs": 2048.86,
+          "p95Ms": 3041.894,
+          "p95LinearMs": 3140.293,
+          "minMs": 1727.618,
+          "maxMs": 5009.857,
+          "meanMs": 2309.644,
+          "stdevMs": 751.874
+        },
+        "initializePlusListMs": {
+          "n": 20,
+          "medianMs": 1522.489,
+          "p95Ms": 2624.497,
+          "p95LinearMs": 2715.433,
+          "minMs": 920.828,
+          "maxMs": 4443.212,
+          "meanMs": 1770.839,
+          "stdevMs": 749.134
+        }
+      },
+      "reusedSession": {
+        "toolsListMs": {
+          "n": 20,
+          "medianMs": 550.816,
+          "p95Ms": 1235.866,
+          "p95LinearMs": 1246.31,
+          "minMs": 502.516,
+          "maxMs": 1444.735,
+          "meanMs": 686.641,
+          "stdevMs": 265.461
+        },
+        "getSongMs": {
+          "n": 20,
+          "medianMs": 367.011,
+          "p95Ms": 1086.103,
+          "p95LinearMs": 1128.247,
+          "minMs": 323.565,
+          "maxMs": 1928.988,
+          "meanMs": 563.578,
+          "stdevMs": 402.589
+        }
+      },
+      "samples": {
+        "freshRounds": 20,
+        "freshAttempts": 20,
+        "freshFailures": 0,
+        "reusedPlannedPerPhase": 20,
+        "failuresTotal": 0
+      },
+      "responseShape": {
+        "contentType": "json",
+        "toolsCount": 10,
+        "toolsListBytes": [
+          13337
+        ],
+        "getSongBytes": [
+          2766
+        ],
+        "sessionIdHeaderPresentEveryInitialize": false,
+        "serverInfo": {
+          "name": "acemusic",
+          "title": "ACE Music",
+          "version": "1.0.0",
+          "websiteUrl": "https://acemusic.ai"
+        },
+        "protocolVersion": "2025-06-18"
+      },
+      "song": {
+        "bytes": 2766,
+        "contentType": "json",
+        "songCount": 1,
+        "statuses": [
+          "ready"
+        ]
+      }
+    },
+    "plugin": {
+      "coldStartApplyToConnectedMs": {
+        "n": 5,
+        "medianMs": 1402.834,
+        "minMs": 823.561,
+        "maxMs": 4872.719,
+        "samplesMs": [
+          2812.535,
+          823.561,
+          1402.834,
+          1380.398,
+          4872.719
+        ]
+      },
+      "toolGetSongMs": {
+        "n": 10,
+        "medianMs": 315.133,
+        "p95Ms": 854.073,
+        "p95LinearMs": 754.22,
+        "minMs": 261.871,
+        "maxMs": 854.073,
+        "meanMs": 423.204,
+        "stdevMs": 200.409
+      },
+      "routeFreshUpstreamMs": {
+        "n": 8,
+        "medianMs": 309.212,
+        "p95Ms": 792.264,
+        "p95LinearMs": 678.318,
+        "minMs": 255.479,
+        "maxMs": 792.264,
+        "meanMs": 392.831,
+        "stdevMs": 182.199
+      },
+      "routeCacheHitMs": {
+        "n": 8,
+        "medianMs": 0.085,
+        "p95Ms": 0.135,
+        "p95LinearMs": 0.131,
+        "minMs": 0.075,
+        "maxMs": 0.135,
+        "meanMs": 0.094,
+        "stdevMs": 0.023
+      },
+      "routeCacheHitSavingMs": 309.127,
+      "routeCacheTtlMsInSource": 2000,
+      "routeInvalidIds400Ms": {
+        "n": 30,
+        "medianMs": 0.05,
+        "p95Ms": 0.138,
+        "p95LinearMs": 0.126,
+        "minMs": 0.019,
+        "maxMs": 0.157,
+        "meanMs": 0.053,
+        "stdevMs": 0.033
+      },
+      "routeWrongMethod405Ms": {
+        "n": 20,
+        "medianMs": 0.004,
+        "p95Ms": 0.037,
+        "p95LinearMs": 0.038,
+        "minMs": 0.002,
+        "maxMs": 0.06,
+        "meanMs": 0.009,
+        "stdevMs": 0.014
+      },
+      "credentialReadRecordMs": {
+        "n": 35,
+        "medianMs": 0.483,
+        "p95Ms": 1.403,
+        "p95LinearMs": 1.349,
+        "minMs": 0.201,
+        "maxMs": 1.489,
+        "meanMs": 0.606,
+        "stdevMs": 0.363
+      },
+      "registeredTools": 12,
+      "upstreamTools": [
+        "show_songs",
+        "create_song",
+        "continue_score",
+        "upload_audio",
+        "get_skill",
+        "get_song",
+        "download_song",
+        "list_songs",
+        "show_upgrade",
+        "get_account"
+      ],
+      "routeAuth": "required",
+      "observedReadyWithFinalAudio": true,
+      "observedStatusFile": {
+        "exists": true,
+        "bytes": 609,
+        "status": "connected",
+        "hasTokenLikeKeys": false
+      },
+      "fetchCallsTotal": 35,
+      "fetchCallsByUrl": {
+        "https://acemusic.ai/mcp": 35
+      }
+    },
+    "local": {
+      "credentialReadRecordMs": {
+        "n": 100,
+        "medianMs": 0.1348,
+        "p95Ms": 0.3208,
+        "p95LinearMs": 0.3233,
+        "minMs": 0.0891,
+        "maxMs": 0.6842,
+        "meanMs": 0.168,
+        "stdevMs": 0.1118
+      },
+      "credentialRawFileReadMs": {
+        "n": 100,
+        "medianMs": 0.0704,
+        "p95Ms": 0.2387,
+        "p95LinearMs": 0.2394,
+        "minMs": 0.0602,
+        "maxMs": 0.3988,
+        "meanMs": 0.0952,
+        "stdevMs": 0.0659
+      },
+      "credentialYamlExtractOnlyMs": {
+        "n": 500,
+        "medianMs": 0.0337,
+        "p95Ms": 0.1254,
+        "p95LinearMs": 0.1255,
+        "minMs": 0.0185,
+        "maxMs": 0.368,
+        "meanMs": 0.0459,
+        "stdevMs": 0.0387
+      },
+      "normalizeResultMs": {
+        "n": 500,
+        "medianMs": 0.0029,
+        "p95Ms": 0.0159,
+        "p95LinearMs": 0.016,
+        "minMs": 0.0021,
+        "maxMs": 0.1612,
+        "meanMs": 0.0049,
+        "stdevMs": 0.01
+      },
+      "decodeJsonMs": {
+        "n": 500,
+        "medianMs": 0.0059,
+        "p95Ms": 0.0101,
+        "p95LinearMs": 0.0101,
+        "minMs": 0.0045,
+        "maxMs": 0.0727,
+        "meanMs": 0.0067,
+        "stdevMs": 0.005
+      },
+      "decodeSyntheticSseMs": {
+        "n": 500,
+        "medianMs": 0.0077,
+        "p95Ms": 0.0181,
+        "p95LinearMs": 0.0183,
+        "minMs": 0.007,
+        "maxMs": 0.2149,
+        "meanMs": 0.0105,
+        "stdevMs": 0.011
+      },
+      "jsonParseGetSongBodyMs": {
+        "n": 500,
+        "medianMs": 0.0039,
+        "p95Ms": 0.0058,
+        "p95LinearMs": 0.0058,
+        "minMs": 0.0037,
+        "maxMs": 0.0321,
+        "meanMs": 0.0042,
+        "stdevMs": 0.0015
+      },
+      "jsonStringifyStateMs": {
+        "n": 500,
+        "medianMs": 0.0018,
+        "p95Ms": 0.0021,
+        "p95LinearMs": 0.0021,
+        "minMs": 0.001,
+        "maxMs": 0.0313,
+        "meanMs": 0.0019,
+        "stdevMs": 0.002
+      },
+      "publishEquivalentMs": {
+        "n": 100,
+        "medianMs": 1.0606,
+        "p95Ms": 1.8547,
+        "p95LinearMs": 1.8737,
+        "minMs": 0.8521,
+        "maxMs": 3.6105,
+        "meanMs": 1.185,
+        "stdevMs": 0.4144
+      },
+      "publishStateBytes": 609,
+      "toolExecuteLocalPostProcessingMs": {
+        "n": 500,
+        "medianMs": 0.0031,
+        "p95Ms": 0.0054,
+        "p95LinearMs": 0.0054,
+        "minMs": 0.0017,
+        "maxMs": 0.1419,
+        "meanMs": 0.0036,
+        "stdevMs": 0.007
+      },
+      "baselineSourceMatches": true,
+      "payloadBytes": 2766,
+      "songCountInPayload": 1,
+      "localShareOfReferenceRpcPercent": {
+        "credentialReadRecord": 0.037,
+        "normalizeResult": 0.001,
+        "publishEquivalent": 0.289,
+        "decodeJson": 0.002,
+        "jsonParse": 0.001,
+        "referenceRpcMedianMs": 367.011
+      }
+    },
+    "latencyModel": {
+      "kind": "MODEL (calibrated with measured per-request latency D); NOT a browser end-to-end measurement",
+      "primaryDMs": 309.212,
+      "cachedRouteHitMs": 0.085,
+      "singleCard": {
+        "optimisticMeanMs": 2654.606,
+        "conservativeMeanMs": 2963.818,
+        "optimisticWorstMs": 5309.212,
+        "conservativeWorstMs": 5618.424,
+        "monteCarloOptimistic": {
+          "meanMs": 2585.025,
+          "p50Ms": 2496.946,
+          "p95Ms": 5053.505,
+          "maxMs": 5309.05
+        },
+        "monteCarloConservative": {
+          "meanMs": 2919.505,
+          "p50Ms": 2816.689,
+          "p95Ms": 5371.82,
+          "maxMs": 5617.86
+        }
+      },
+      "twoCards": {
+        "optimistic": {
+          "meanMs": 2711.061,
+          "p95Ms": 5133.417,
+          "maxMs": 6976.104,
+          "playerCacheHitRate": 0.22782
+        },
+        "conservative": {
+          "meanMs": 3039.403,
+          "p95Ms": 5470.848,
+          "maxMs": 7252.606,
+          "playerCacheHitRate": 0.22807
+        }
+      },
+      "staleCacheScenario": {
+        "scenario": "cache_hit_stale_snapshot",
+        "assumption": "second watcher filled the Host cache 1900 ms before this card polls; snapshot was taken before the song completed; age 1900 ms < 2000 ms TTL → stale hit",
+        "formula": "stale hit cannot show ready; next poll starts after (hit latency + 5000); delay = (1900 + D_hit + 5000 + D) - 1000",
+        "D_ms": 309.212,
+        "valueMs": 6209.297,
+        "serviceTimeMs": 1000,
+        "hitAtOffsetMs": 1900,
+        "cacheAgeAtHitMs": 1900,
+        "delayWithoutStaleCacheMs": 1209.212,
+        "delayWithStaleCacheMs": 6209.297,
+        "extraDelayCausedByStaleCacheMs": 5000.085,
+        "note": "Cache hit makes this poll useless; without the cache entry the same poll would have refreshed upstream and displayed the song. Penalty ≈ one poll interval."
+      },
+      "firstCheckWindow": {
+        "scenario": "completion_before_first_check",
+        "assumption": "single card; T uniform in [0, 2500]; detected by first poll",
+        "formula": "delay = (2500 + D) - T; mean = 1250 + D; max = 2500 + D",
+        "D_ms": 309.212,
+        "valueMs": 1559.212,
+        "expectedMs": 1559.212,
+        "maxMs": 2809.212,
+        "minMs": 309.212
+      },
+      "errorBackoffTable": [
+        {
+          "consecutiveFailedPolls": 1,
+          "nextDelayMs": 5000,
+          "worstAdditionalDelayOptimisticMs": 5309.212,
+          "worstAdditionalDelayConservativeMs": 5618.424,
+          "note": "First poll had not succeeded yet (nextDelay started at 2500), so nextDelay doubles to 5000."
+        },
+        {
+          "consecutiveFailedPolls": 2,
+          "nextDelayMs": 10000,
+          "worstAdditionalDelayOptimisticMs": 10309.212,
+          "worstAdditionalDelayConservativeMs": 10618.424,
+          "note": "After one successful poll nextDelay was 5000; a failure doubles it to 10000."
+        },
+        {
+          "consecutiveFailedPolls": 3,
+          "nextDelayMs": 20000,
+          "worstAdditionalDelayOptimisticMs": 20309.212,
+          "worstAdditionalDelayConservativeMs": 20618.424,
+          "note": "Cap is 20000 ms (REFRESH_MAX_INTERVAL_MS); successful polls reset nextDelay to 5000."
+        },
+        {
+          "consecutiveFailedPolls": 4,
+          "nextDelayMs": 20000,
+          "worstAdditionalDelayOptimisticMs": 20309.212,
+          "worstAdditionalDelayConservativeMs": 20618.424,
+          "note": "Cap is 20000 ms (REFRESH_MAX_INTERVAL_MS); successful polls reset nextDelay to 5000."
+        },
+        {
+          "consecutiveFailedPolls": 5,
+          "nextDelayMs": 20000,
+          "worstAdditionalDelayOptimisticMs": 20309.212,
+          "worstAdditionalDelayConservativeMs": 20618.424,
+          "note": "Cap is 20000 ms (REFRESH_MAX_INTERVAL_MS); successful polls reset nextDelay to 5000."
+        }
+      ]
+    },
+    "irreducible": {
+      "perRequestMedianMs": 367.011,
+      "perRequestP95Ms": 1086.103,
+      "freshGetSongMedianMs": 425.269,
+      "reusedGetSongMedianMs": 367.011,
+      "routeFreshMedianMs": 309.212,
+      "note": "These are upstream network + server round-trip components that a connector-side optimization cannot remove. The measured get_song tails (p95 0.85–1.09 s, max 1.26–1.93 s) and tools/list tails dominate any local overhead measured here."
+    }
+  },
+  "files": {
+    "bench": [
+      {
+        "path": "bench/build-summary.mjs",
+        "bytes": 18408,
+        "sha256": "929c66485315ef4b09b58aa184aab9260de19c141ac2bdee9ee7e8a05b86ce54"
+      },
+      {
+        "path": "bench/latency-model.mjs",
+        "bytes": 25025,
+        "sha256": "999e0b7e08839631227fbbf964170f98a3e09934bd37b999b8c2e2a7689849d7"
+      },
+      {
+        "path": "bench/lib/credentials.mjs",
+        "bytes": 7717,
+        "sha256": "e9fc8f351748f6dd65c2aa0f099cdccb98beb7b0c13133b620556c55b4488ff9"
+      },
+      {
+        "path": "bench/lib/mcp.mjs",
+        "bytes": 10525,
+        "sha256": "ac7c652ac3b94813cdb4989e59c2e40a221e260c46322dd5ad9145587f658a80"
+      },
+      {
+        "path": "bench/lib/stats.mjs",
+        "bytes": 2342,
+        "sha256": "7f8077cdbd359e523a53e0c76231d4ee3ffc9f3ebeb16e38c063dc2e0c33256d"
+      },
+      {
+        "path": "bench/live-bench.mjs",
+        "bytes": 24945,
+        "sha256": "10a0306a5572dadf19670311cb855328c2535d18921299caa55e9c3d6b7fb5d2"
+      },
+      {
+        "path": "bench/local-bench.mjs",
+        "bytes": 24972,
+        "sha256": "8d4912aa0a8869d717fc122c0b9f053bfbf3e587e437e66eac79f45da21d22a7"
+      },
+      {
+        "path": "bench/plugin-e2e-bench.mjs",
+        "bytes": 26490,
+        "sha256": "a0c695722e79dbab90535305e5cbf7e37277a5f73dd21d5703eb30de8c64c694"
+      },
+      {
+        "path": "bench/README.md",
+        "bytes": 24518,
+        "sha256": "cd1c3b7bb797bc7b0058e03ff9c31dcdbb8c8fa64d0edf968d4a013b13b7e9dd"
+      },
+      {
+        "path": "bench/run-all.mjs",
+        "bytes": 1748,
+        "sha256": "ba0a4138db6ff26c2ba304668aa587f56518f081395ffce7eb7cb7a6ef16cea5"
+      }
+    ],
+    "benchResults": [
+      {
+        "path": "bench-results/baseline-live-samples.csv",
+        "bytes": 7447,
+        "sha256": "0a8211992c33dacaf803d5418774aea897730c3928bc08e6ac9ba5b101f76252"
+      },
+      {
+        "path": "bench-results/baseline-live.json",
+        "bytes": 36240,
+        "sha256": "fe6442512851bbf4163e1ea060dd41abcbc4ea8225d7894a5d9ee30c8f274f8e"
+      },
+      {
+        "path": "bench-results/baseline-local.csv",
+        "bytes": 1353,
+        "sha256": "372cc151147b5ebd9f0af9c373f9e784c9721e1d1e2c4161a8ecdf5b5b259761"
+      },
+      {
+        "path": "bench-results/baseline-local.json",
+        "bytes": 109511,
+        "sha256": "1a9d7304791fef293e3cece135c97bc0f5bb3808b3810190a564d62c29c861ea"
+      },
+      {
+        "path": "bench-results/baseline-summary.json",
+        "bytes": 21459,
+        "sha256": "0a9c3f739c062307d2137274462542b1fa5fd409d2fc9bacb657f58f7fea0c15"
+      },
+      {
+        "path": "bench-results/baseline/client.js",
+        "bytes": 33895,
+        "sha256": "3d064ac18d786b5eebb6e4a5942f78820e8b312dfeb0f9c1359a0bde8b841e3f"
+      },
+      {
+        "path": "bench-results/baseline/HEAD.txt",
+        "bytes": 40,
+        "sha256": "85791d4fc011fe30c51834acdce0f3d0f649c21e9bee77742af90e370389cb4f"
+      },
+      {
+        "path": "bench-results/baseline/index.js",
+        "bytes": 36512,
+        "sha256": "fa24e8fde7cbdcbe16db5c641ed6f3edc4b808ce822b7a0bec8ad816ed30441e"
+      },
+      {
+        "path": "bench-results/baseline/metadata.json",
+        "bytes": 494,
+        "sha256": "468d1e87dbc89e4aa165fe556a1e6946b9f861aa39daea54d1e28bb07dd3f84e"
+      },
+      {
+        "path": "bench-results/latency-model.csv",
+        "bytes": 4231,
+        "sha256": "0f8ca443fe07d024e794af4aa8c109fa042bf95e510d7f8d5313d2e90363d43b"
+      },
+      {
+        "path": "bench-results/latency-model.json",
+        "bytes": 17799,
+        "sha256": "ebf81f299034ceec2f2acff5fe06589466d9af020724f3c3fccd9272e18de83e"
+      },
+      {
+        "path": "bench-results/plugin-e2e-samples.csv",
+        "bytes": 5065,
+        "sha256": "ee9f1e2440236977c98286d3da9c87d74049f59793db63ef6dc728f533802d68"
+      },
+      {
+        "path": "bench-results/plugin-e2e.json",
+        "bytes": 26828,
+        "sha256": "6d87253e244e57ed47cd37057c559ccf0cdb6db2814d7508b1b2353b43342429"
+      }
+    ],
+    "inventoryNote": "bench-results/baseline-summary.json is the file being written and is therefore not listed in its own inventory; all other result, CSV and snapshot files are listed with sizes and SHA-256."
+  },
+  "reproduce": [
+    "cd \"<repo>\"",
+    "node bench/live-bench.mjs --n=20 --reused-n=20 --warmup=1            # real network; needs a valid ACE Music grant; 30 s POST timeout; never refreshes the token",
+    "node bench/plugin-e2e-bench.mjs                                      # real plugin + real network + real credential file, fake ctx, in-process route",
+    "node bench/local-bench.mjs                                           # local overhead; one read-only get_song capture",
+    "node bench/latency-model.mjs                                         # model calibrated from the result files above",
+    "node bench/build-summary.mjs                                         # rebuilds bench-results/baseline-summary.json + file inventory",
+    "# or: node bench/run-all.mjs  (all four in order, then this summary)"
+  ],
+  "limitations": [
+    "ACE Music song generation time is external and not measured here; the latency model conditions on a completion time T. No create_song/upload/write tool was called.",
+    "Network RTT and upstream server processing are irreducible for fresh data. The measured per-request median (~0.37–0.43 s) and P95 (~0.85–1.09 s) set the floor for any implementation that still fetches a fresh snapshot from ACE.",
+    "Live and plugin runs were sequential on one Windows machine in one time window (see timestamps). Upstream latency varied 3–4× between calls (e.g. tools/list 0.38–3.84 s); medians and P95 are reported with min/max, and sample counts are 20 per phase.",
+    "The latency numbers are model outputs, not browser-measured end-to-end timings; browser HTTP transport, React scheduling/paint, audio buffering and DSH webServer auth are not included.",
+    "The plugin benchmark uses a fake DSH ctx whose readRecord-equivalent reads the YAML file on every call; DSH's real credentials service may cache, so the real credential-read overhead could be lower. publish() is an exact-operation equivalent in an isolated temp dir.",
+    "Upstream returned application/json (not SSE) and no mcp-session-id header in all observed calls; SSE decode cost was measured on a synthetic SSE body wrapping the real payload.",
+    "tools/list returned 10 upstream tools (including show_songs, which the connector replaces); registered DSH tools are 12 (9 upstream passthrough + 3 static)."
+  ],
+  "sourceResults": {
+    "live": "bench-results/baseline-live.json",
+    "plugin": "bench-results/plugin-e2e.json",
+    "local": "bench-results/baseline-local.json",
+    "latencyModel": "bench-results/latency-model.json",
+    "baselineSnapshot": "bench-results/baseline/",
+    "liveCsv": "bench-results/baseline-live-samples.csv",
+    "pluginCsv": "bench-results/plugin-e2e-samples.csv",
+    "localCsv": "bench-results/baseline-local.csv",
+    "latencyCsv": "bench-results/latency-model.csv"
+  },
+  "missing": []
+}

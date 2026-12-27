@@ -1,0 +1,19 @@
+{
+  "gitHead": "a5ced74944f6f977d571f4e47010c5fc49bd4a97",
+  "capturedAt": "2026-12-27T20:54:34.6385146+08:00",
+  "packageVersion": "0.1.5",
+  "branch": "main",
+  "worktreeDirty": false,
+  "files": [
+    {
+      "path": "index.js",
+      "bytes": 36512,
+      "sha256": "fa24e8fde7cbdcbe16db5c641ed6f3edc4b808ce822b7a0bec8ad816ed30441e"
+    },
+    {
+      "path": "client.js",
+      "bytes": 33895,
+      "sha256": "3d064ac18d786b5eebb6e4a5942f78820e8b312dfeb0f9c1359a0bde8b841e3f"
+    }
+  ]
+}

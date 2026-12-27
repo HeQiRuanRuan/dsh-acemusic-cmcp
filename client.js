@@ -22,8 +22,15 @@ window.__ModuleLoader__.load({
     /** Official ACE Music mark, embedded so the card needs no network request. */
     const ACE_MUSIC_MARK =
       "data:image/png;base64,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";
-    const REFRESH_FIRST_MS = 2500;
-    const REFRESH_INTERVAL_MS = 5000;
+    // The upstream get_song round trip is typically a few hundred ms. The old
+    // 2.5 s first wait + 5 s idle gap after every response dominated completion
+    // detection. Poll once early (the Host now remembers the create_song
+    // snapshot), then keep a short gap: one pending card settles at roughly
+    // 23-33 polls/min. Multiple cards/tabs are capped by the Host's shared
+    // 36/min refresh budget (24/min stays free for real tool calls).
+    const REFRESH_FIRST_MS = 400;
+    const REFRESH_INTERVAL_MS = 1500;
+    const REFRESH_ERROR_MIN_MS = 2500;
     const REFRESH_MAX_INTERVAL_MS = 20000;
     const REFRESH_MAX_AGE_MS = 15 * 60 * 1000;
 
@@ -300,6 +307,7 @@ window.__ModuleLoader__.load({
         let controller;
         let inFlight = false;
         let nextDelay = REFRESH_FIRST_MS;
+        let firstRequest = true;
         let activeSince = document.visibilityState === "visible" ? Date.now() : null;
         let activeElapsed = 0;
         const elapsedVisible = () => activeElapsed + (activeSince === null ? 0 : Date.now() - activeSince);
@@ -330,23 +338,57 @@ window.__ModuleLoader__.load({
             const response = await fetch(REFRESH_ROUTE, {
               method: "POST",
               headers: { "content-type": "application/json" },
-              body: JSON.stringify({ ids: pendingKey.split(",") }),
+              // The first automatic poll may reuse the Host's short-lived
+              // create_song snapshot. Every later poll and every manual
+              // "refresh now" must bypass that cache, otherwise a stale
+              // rendering snapshot could be served repeatedly.
+              body: JSON.stringify({
+                ids: pendingKey.split(","),
+                fresh: refreshNonce > 0 || !firstRequest,
+              }),
               cache: "no-store",
               signal: controller.signal,
             });
             const payload = await response.json().catch(() => null);
-            if (!response.ok || !payload || payload.ok !== true) {
-              throw new Error(payload && payload.message ? payload.message : `HTTP ${response.status}`);
-            }
             if (cancelled) return;
-            setSongs((current) => mergeSongSnapshots(current, payload.songs || []));
-            setRefreshError(null);
-            nextDelay = REFRESH_INTERVAL_MS;
+            const rateLimited =
+              response.status === 429 ||
+              payload?.code === "rate-limited" ||
+              payload?.rateLimited === true;
+            if (rateLimited) {
+              // The Host caps refresh polling across all cards/tabs. A cached
+              // snapshot may ride along; without one, show why the card is
+              // waiting and retry after the advertised delay.
+              firstRequest = false;
+              if (Array.isArray(payload?.songs) && payload.songs.length > 0) {
+                setSongs((current) => mergeSongSnapshots(current, payload.songs));
+                setRefreshError(null);
+              } else {
+                setRefreshError(
+                  payload && typeof payload.message === "string" && payload.message.trim() !== ""
+                    ? payload.message.slice(0, 180)
+                    : "刷新请求过多，稍后自动重试。",
+                );
+              }
+              const retryAfter = Number(payload?.retryAfterMs);
+              nextDelay = Math.max(
+                REFRESH_INTERVAL_MS,
+                Math.min(Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter : REFRESH_INTERVAL_MS, REFRESH_MAX_INTERVAL_MS),
+              );
+            } else {
+              if (!response.ok || !payload || payload.ok !== true) {
+                throw new Error(payload && payload.message ? payload.message : `HTTP ${response.status}`);
+              }
+              firstRequest = false;
+              setSongs((current) => mergeSongSnapshots(current, payload.songs || []));
+              setRefreshError(null);
+              nextDelay = REFRESH_INTERVAL_MS;
+            }
           } catch (error) {
             if (cancelled || error?.name === "AbortError") return;
             const detail = error && error.message ? String(error.message) : "网络错误";
             setRefreshError(detail.slice(0, 180));
-            nextDelay = Math.min(Math.max(nextDelay * 2, REFRESH_FIRST_MS), REFRESH_MAX_INTERVAL_MS);
+            nextDelay = Math.min(Math.max(nextDelay * 2, REFRESH_ERROR_MIN_MS), REFRESH_MAX_INTERVAL_MS);
           } finally {
             inFlight = false;
           }
@@ -354,7 +396,7 @@ window.__ModuleLoader__.load({
         };
 
         // A hidden tab does no network I/O. Returning to the page checks
-        // immediately instead of waiting for the next five-second tick.
+        // immediately instead of waiting for the next scheduled tick.
         const onVisibilityChange = () => {
           if (cancelled) return;
           if (document.visibilityState === "visible") {

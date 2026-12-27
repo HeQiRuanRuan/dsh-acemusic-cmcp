@@ -1,0 +1,437 @@
+{
+  "benchmark": "ace-music-player-latency-model",
+  "schemaVersion": 1,
+  "kind": "MODEL (calibrated with measured per-request latency D); NOT a browser end-to-end measurement",
+  "status": "ok",
+  "startedAt": "2026-12-27T13:02:52.334Z",
+  "finishedAt": "2026-12-27T13:02:52.445Z",
+  "method": {
+    "model": "Discrete-event model of client.js polling (first check 2500 ms, then 5000 ms after each response) plus index.js Host cache (2000 ms TTL, sorted-id key, in-flight dedupe). T = time the song becomes ready with a final audio link, measured from card mount; T is external and modeled as uniform. D = measured refresh round trip; D_hit = measured cached-route latency.",
+    "measuredInputs": true,
+    "notMeasured": "Generation/completion time T (external ACE service), browser-to-Host HTTP transport, React render and paint, audio element buffering, DSH webServer auth overhead, and real user click timing. The in-process route handler latency is used as D.",
+    "constants": {
+      "REFRESH_FIRST_MS": 2500,
+      "REFRESH_INTERVAL_MS": 5000,
+      "REFRESH_MAX_INTERVAL_MS": 20000,
+      "REFRESH_MAX_AGE_MS": 900000,
+      "HOST_REFRESH_CACHE_MS": 2000,
+      "VISIBILITY_RESUME_MS": 250,
+      "notes": "Read from client.js@a5ced74 lines 25-28, 302, 344, 349, 353, 362, 371 and index.js@a5ced74 lines 34, 804-824."
+    }
+  },
+  "inputs": {
+    "primaryDMs": 309.212,
+    "cachedRouteHitMs": 0.085,
+    "routeFreshMissSamplesMs": [
+      276.289,
+      267.812,
+      310.52,
+      255.479,
+      466.704,
+      465.677,
+      792.264,
+      307.905
+    ],
+    "cachedRouteHitSamplesMs": [
+      0.0745,
+      0.0869,
+      0.1248,
+      0.0756,
+      0.0778,
+      0.1348,
+      0.083,
+      0.0933
+    ],
+    "routeFreshSource": "bench-results/plugin-e2e.json → routeFreshVsCache.freshUpstreamMiss (real plugin handler, real network)",
+    "directGetSong": {
+      "freshMedianMs": 425.269,
+      "reusedMedianMs": 367.011,
+      "source": "bench-results/baseline-live.json"
+    },
+    "localOverheadReference": {
+      "normalizeResultMedianMs": 0.0029,
+      "credentialReadRecordMedianMs": 0.1348,
+      "publishEquivalentMedianMs": 1.0606,
+      "note": "Included in D and negligible relative to network RTT; see bench-results/baseline-local.json."
+    }
+  },
+  "analyticalScenarios": [
+    {
+      "scenario": "completion_before_first_check",
+      "assumption": "single card; T uniform in [0, 2500]; detected by first poll",
+      "formula": "delay = (2500 + D) - T; mean = 1250 + D; max = 2500 + D",
+      "D_ms": 309.212,
+      "valueMs": 1559.212,
+      "expectedMs": 1559.212,
+      "maxMs": 2809.212,
+      "minMs": 309.212
+    },
+    {
+      "scenario": "completion_before_first_check_worst",
+      "assumption": "single card; song completes right after the card mounts (T→0)",
+      "formula": "delay = 2500 + D",
+      "D_ms": 309.212,
+      "valueMs": 2809.212,
+      "note": "Worst case within the first-check window."
+    },
+    {
+      "scenario": "completion_just_before_first_check",
+      "assumption": "single card; T = 2500 - ε, both snapshot assumptions detect at first poll",
+      "formula": "delay = D + ε",
+      "D_ms": 309.212,
+      "valueMs": 309.212,
+      "note": "Lower bound for a completed song at the first check."
+    },
+    {
+      "scenario": "uniform_between_checks_optimistic",
+      "assumption": "single card; T uniform over long horizon; snapshot at poll end",
+      "formula": "mean = 2500 + 0.5·D; worst ≈ 5000 + D (T just after a response)",
+      "D_ms": 309.212,
+      "valueMs": 2654.606,
+      "expectedMs": 2654.606,
+      "worstMs": 5309.212,
+      "note": "Analytical long-run average; see Monte Carlo for P50/P95."
+    },
+    {
+      "scenario": "uniform_between_checks_conservative",
+      "assumption": "single card; T uniform over long horizon; snapshot at poll start",
+      "formula": "mean = 2500 + 1.5·D; worst ≈ 5000 + 2·D (T just after a poll starts)",
+      "D_ms": 309.212,
+      "valueMs": 2963.818,
+      "expectedMs": 2963.818,
+      "worstMs": 5618.424
+    },
+    {
+      "scenario": "just_after_poll_start_optimistic",
+      "assumption": "single card; T = poll start + ε; snapshot at poll end sees it",
+      "formula": "delay ≈ D",
+      "D_ms": 309.212,
+      "valueMs": 309.212,
+      "note": "Optimistic boundary: completion during a request is seen by that request."
+    },
+    {
+      "scenario": "just_after_poll_start_conservative",
+      "assumption": "single card; T = poll start + ε; snapshot at poll start misses it",
+      "formula": "delay ≈ 5000 + 2·D (wait for next poll start + its round trip)",
+      "D_ms": 309.212,
+      "valueMs": 5618.424,
+      "worstMs": 5618.424
+    },
+    {
+      "scenario": "just_after_response_optimistic",
+      "assumption": "single card; T = poll response + ε, worst-case phase",
+      "formula": "delay ≈ 5000 + D",
+      "D_ms": 309.212,
+      "valueMs": 5309.212,
+      "worstMs": 5309.212
+    },
+    {
+      "scenario": "just_after_response_conservative",
+      "assumption": "single card; T = poll response + ε, snapshots at poll start",
+      "formula": "delay ≈ 5000 + D",
+      "D_ms": 309.212,
+      "valueMs": 5309.212,
+      "note": "Same as optimistic for a completion after the response: the next poll starts 5000 ms after the response."
+    },
+    {
+      "scenario": "cache_hit_stale_snapshot",
+      "assumption": "second watcher filled the Host cache 1900 ms before this card polls; snapshot was taken before the song completed; age 1900 ms < 2000 ms TTL → stale hit",
+      "formula": "stale hit cannot show ready; next poll starts after (hit latency + 5000); delay = (1900 + D_hit + 5000 + D) - 1000",
+      "D_ms": 309.212,
+      "valueMs": 6209.297,
+      "serviceTimeMs": 1000,
+      "hitAtOffsetMs": 1900,
+      "cacheAgeAtHitMs": 1900,
+      "delayWithoutStaleCacheMs": 1209.212,
+      "delayWithStaleCacheMs": 6209.297,
+      "extraDelayCausedByStaleCacheMs": 5000.085,
+      "note": "Cache hit makes this poll useless; without the cache entry the same poll would have refreshed upstream and displayed the song. Penalty ≈ one poll interval."
+    },
+    {
+      "scenario": "cache_hit_with_ready_snapshot",
+      "assumption": "a cached snapshot younger than 2000 ms already contains ready + final audio",
+      "formula": "display at poll start + D_hit instead of + D; saves ≈ D - D_hit",
+      "D_ms": 309.212,
+      "valueMs": 309.127,
+      "note": "Only possible when someone else refreshed upstream after completion within the last 2 s."
+    },
+    {
+      "scenario": "cache_ttl_boundary",
+      "assumption": "age < 2000 ms → served from cache (no upstream call); age ≥ 2000 ms → upstream get_song",
+      "formula": "single card steady-state polls are 5000+D apart, so age is always > 2000 ms: the 2 s cache never helps a single card",
+      "D_ms": 309.212,
+      "valueMs": 0,
+      "cacheTtlMs": 2000,
+      "hitBoundary": "ageStrictlyLessThan2000ms",
+      "singleCardCacheHitRate": 0
+    },
+    {
+      "scenario": "ready_without_final_audio",
+      "assumption": "first snapshot with status=ready has no final audioUrl (client sets live=true and keeps polling); next poll sees final audio",
+      "formula": "add one poll interval ≈ 5000 + D on top of the first-ready detection time",
+      "D_ms": 309.212,
+      "valueMs": 5309.212,
+      "additiveMs": 5309.212,
+      "note": "Observed in code comment at client.js lines 126-131; not observed in the benchmark (the test song returned audio+cover)."
+    },
+    {
+      "scenario": "polling_error_backoff",
+      "assumption": "a refresh request fails; nextDelay doubles (2500→5000→10000→20000 cap); no cache write on failure",
+      "formula": "if completion occurs just after a failed poll, wait up to nextDelay + D (end) or nextDelay + 2D (start) for the next successful poll; persistent failures → unbounded",
+      "D_ms": 309.212,
+      "valueMs": 20618.424,
+      "backoffTable": [
+        {
+          "consecutiveFailedPolls": 1,
+          "nextDelayMs": 5000,
+          "worstAdditionalDelayOptimisticMs": 5309.212,
+          "worstAdditionalDelayConservativeMs": 5618.424,
+          "note": "First poll had not succeeded yet (nextDelay started at 2500), so nextDelay doubles to 5000."
+        },
+        {
+          "consecutiveFailedPolls": 2,
+          "nextDelayMs": 10000,
+          "worstAdditionalDelayOptimisticMs": 10309.212,
+          "worstAdditionalDelayConservativeMs": 10618.424,
+          "note": "After one successful poll nextDelay was 5000; a failure doubles it to 10000."
+        },
+        {
+          "consecutiveFailedPolls": 3,
+          "nextDelayMs": 20000,
+          "worstAdditionalDelayOptimisticMs": 20309.212,
+          "worstAdditionalDelayConservativeMs": 20618.424,
+          "note": "Cap is 20000 ms (REFRESH_MAX_INTERVAL_MS); successful polls reset nextDelay to 5000."
+        },
+        {
+          "consecutiveFailedPolls": 4,
+          "nextDelayMs": 20000,
+          "worstAdditionalDelayOptimisticMs": 20309.212,
+          "worstAdditionalDelayConservativeMs": 20618.424,
+          "note": "Cap is 20000 ms (REFRESH_MAX_INTERVAL_MS); successful polls reset nextDelay to 5000."
+        },
+        {
+          "consecutiveFailedPolls": 5,
+          "nextDelayMs": 20000,
+          "worstAdditionalDelayOptimisticMs": 20309.212,
+          "worstAdditionalDelayConservativeMs": 20618.424,
+          "note": "Cap is 20000 ms (REFRESH_MAX_INTERVAL_MS); successful polls reset nextDelay to 5000."
+        }
+      ],
+      "persistentFailureDelay": "unbounded until a poll succeeds"
+    },
+    {
+      "scenario": "hidden_tab",
+      "assumption": "tab hidden: polling pauses, no network I/O; on visibilitychange visible → schedule(250 ms)",
+      "formula": "delay after returning to the tab ≈ 250 + D; hidden time adds unbounded delay",
+      "D_ms": 309.212,
+      "valueMs": 559.212,
+      "hiddenTimeAdded": "not modeled"
+    },
+    {
+      "scenario": "manual_refresh",
+      "assumption": "user clicks manual refresh: refreshNonce > 0 → poll scheduled at 0 ms",
+      "formula": "delay ≈ D",
+      "D_ms": 309.212,
+      "valueMs": 309.212
+    },
+    {
+      "scenario": "pending_key_change",
+      "assumption": "another song becomes pending in the same card (pendingKey changes) while this song is pending: effect cleanup clears timer and restarts at 2500 ms",
+      "formula": "can delay the in-flight song by up to 2500 + D",
+      "D_ms": 309.212,
+      "valueMs": 2809.212,
+      "note": "Code: effect deps [pendingKey, refreshNonce], line 380; timer reset at line 371."
+    }
+  ],
+  "monteCarlo": {
+    "note": "T uniform over the horizon; helper card mount offset uniform over one poll period for the two-card case. Seed fixed for reproducibility.",
+    "singleCardOptimistic": {
+      "trials": 20000,
+      "undetected": 0,
+      "summary": {
+        "n": 20000,
+        "mean": 2585.025,
+        "median": 2496.946,
+        "p95": 5053.505,
+        "p95Linear": 5053.51,
+        "p99": 5259.969,
+        "min": 0.209,
+        "max": 5309.05,
+        "stdev": 1553.777
+      },
+      "meanUpstreamFetchesPerTrial": 3.786,
+      "meanPlayerPollsPerTrial": 3.786,
+      "playerCacheHitRate": 0,
+      "staleCacheHitRate": 0,
+      "p50": 2496.946,
+      "p95": 5053.505
+    },
+    "singleCardConservative": {
+      "trials": 20000,
+      "undetected": 0,
+      "summary": {
+        "n": 20000,
+        "mean": 2919.505,
+        "median": 2816.689,
+        "p95": 5371.82,
+        "p95Linear": 5371.825,
+        "p99": 5566.229,
+        "min": 309.651,
+        "max": 5617.86,
+        "stdev": 1565.813
+      },
+      "meanUpstreamFetchesPerTrial": 3.849,
+      "meanPlayerPollsPerTrial": 3.849,
+      "playerCacheHitRate": 0,
+      "staleCacheHitRate": 0,
+      "p50": 2816.689,
+      "p95": 5371.82
+    },
+    "twoCardsOptimistic": {
+      "trials": 20000,
+      "undetected": 0,
+      "summary": {
+        "n": 20000,
+        "mean": 2711.061,
+        "median": 2636.496,
+        "p95": 5133.417,
+        "p95Linear": 5133.437,
+        "p99": 5722.544,
+        "min": 0.172,
+        "max": 6976.104,
+        "stdev": 1563.535
+      },
+      "meanUpstreamFetchesPerTrial": 4.222,
+      "meanPlayerPollsPerTrial": 3.864,
+      "playerCacheHitRate": 0.22782,
+      "staleCacheHitRate": 0.17056,
+      "p50": 2636.496,
+      "p95": 5133.417
+    },
+    "twoCardsConservative": {
+      "trials": 20000,
+      "undetected": 0,
+      "summary": {
+        "n": 20000,
+        "mean": 3039.403,
+        "median": 2975.579,
+        "p95": 5470.848,
+        "p95Linear": 5470.853,
+        "p99": 6077.868,
+        "min": 309.237,
+        "max": 7252.606,
+        "stdev": 1578.073
+      },
+      "meanUpstreamFetchesPerTrial": 4.292,
+      "meanPlayerPollsPerTrial": 3.926,
+      "playerCacheHitRate": 0.22807,
+      "staleCacheHitRate": 0.1716,
+      "p50": 2975.579,
+      "p95": 5470.848
+    }
+  },
+  "worstCaseEnvelope": {
+    "singleCardOptimistic": {
+      "averageMs": 2654.606,
+      "p95Ms": 5053.505,
+      "maxMs": 5309.212,
+      "maxFormula": "5000 + D (completion just after a poll response)"
+    },
+    "singleCardConservative": {
+      "averageMs": 2963.818,
+      "p95Ms": 5371.82,
+      "maxMs": 5618.424,
+      "maxFormula": "5000 + 2·D (completion just after a poll starts)"
+    },
+    "twoCardsOptimistic": {
+      "averageMs": 2711.061,
+      "p95Ms": 5133.417,
+      "maxMs": 6976.104,
+      "maxFormula": "simulated; stale cache hits can add up to one extra 5000 ms poll cycle"
+    },
+    "twoCardsConservative": {
+      "averageMs": 3039.403,
+      "p95Ms": 5470.848,
+      "maxMs": 7252.606,
+      "maxFormula": "simulated; stale cache hits can add up to one extra 5000 ms poll cycle"
+    },
+    "readinessFloor": {
+      "ms": 309.212,
+      "formula": "D = one refresh round trip; even perfect push/notification would still pay the upstream + transport RTT for a fresh snapshot (or up to one poll response time if the ready event itself must be fetched).",
+      "dUsed": 309.212,
+      "notes": "This is the measured per-request latency floor for a fresh snapshot, not a claim that any implementation can reach it."
+    }
+  },
+  "sensitivity": [
+    {
+      "name": "routeFreshMedian",
+      "ms": 309.212,
+      "source": "plugin-e2e route cache-miss median (primary)",
+      "singleCardOptimisticMeanMs": 2654.606,
+      "singleCardConservativeMeanMs": 2963.818,
+      "singleCardOptimisticWorstMs": 5309.212,
+      "singleCardConservativeWorstMs": 5618.424
+    },
+    {
+      "name": "routeFreshP95",
+      "ms": 792.264,
+      "source": "plugin-e2e route cache-miss P95",
+      "singleCardOptimisticMeanMs": 2896.132,
+      "singleCardConservativeMeanMs": 3688.396,
+      "singleCardOptimisticWorstMs": 5792.264,
+      "singleCardConservativeWorstMs": 6584.528
+    },
+    {
+      "name": "routeFreshMin",
+      "ms": 255.479,
+      "source": "plugin-e2e route cache-miss min",
+      "singleCardOptimisticMeanMs": 2627.74,
+      "singleCardConservativeMeanMs": 2883.219,
+      "singleCardOptimisticWorstMs": 5255.479,
+      "singleCardConservativeWorstMs": 5510.958
+    },
+    {
+      "name": "routeFreshMax",
+      "ms": 792.264,
+      "source": "plugin-e2e route cache-miss max",
+      "singleCardOptimisticMeanMs": 2896.132,
+      "singleCardConservativeMeanMs": 3688.396,
+      "singleCardOptimisticWorstMs": 5792.264,
+      "singleCardConservativeWorstMs": 6584.528
+    },
+    {
+      "name": "directGetSongFreshMedian",
+      "ms": 425.269,
+      "source": "live-bench fresh-session get_song median",
+      "singleCardOptimisticMeanMs": 2712.635,
+      "singleCardConservativeMeanMs": 3137.904,
+      "singleCardOptimisticWorstMs": 5425.269,
+      "singleCardConservativeWorstMs": 5850.538
+    },
+    {
+      "name": "directGetSongReusedMedian",
+      "ms": 367.011,
+      "source": "live-bench reused-session get_song median",
+      "singleCardOptimisticMeanMs": 2683.506,
+      "singleCardConservativeMeanMs": 3050.517,
+      "singleCardOptimisticWorstMs": 5367.011,
+      "singleCardConservativeWorstMs": 5734.022
+    }
+  ],
+  "formulas": {
+    "pollStarts": "S_1 = 2500 ms; S_k = C_{k-1} + 5000 ms = 2500 + (k-1)·(5000 + D) for constant D",
+    "pollCompletes": "C_k = S_k + D",
+    "optimisticEndSnapshot": "detected at first C_k with T ≤ C_k; long-run mean delay = 2500 + 0.5·D; worst ≈ 5000 + D",
+    "conservativeStartSnapshot": "detected at first C_k with C_k = S_k + D and T ≤ S_k; long-run mean = 2500 + 1.5·D; worst ≈ 5000 + 2·D",
+    "firstCheckWindow": "T ∈ [0, 2500]: delay = 2500 + D - T; mean 1250 + D",
+    "cacheRules": "Host serves cache if age = requestStart - cacheFill < 2000 ms; otherwise upstream get_song; concurrent requests with the same ids share one in-flight fetch; single card polls every 5000 + D > 2000 so it never hits its own cache",
+    "errorBackoff": "nextDelay after error = min(max(nextDelay · 2, 2500), 20000); success resets nextDelay = 5000"
+  },
+  "limitations": [
+    "The latency numbers are MODEL outputs, not observed browser timings. Only D and D_hit are measured.",
+    "Completion time T depends on ACE Music generation speed and is outside the connector; the model conditions on T and uses a uniform phase assumption for long generations (only the polling phase matters for long T).",
+    "The upstream snapshot could be taken anywhere between request start and response completion; the two reported assumptions bracket that.",
+    "The two-card cache scenario assumes both cards request the same id set. Other watchers, manual refresh, re-renders, tab visibility and errors can each change the schedule as listed in the scenario table.",
+    "No browser automation was run, so render/paint and same-origin HTTP overhead are not separately calibrated."
+  ]
+}

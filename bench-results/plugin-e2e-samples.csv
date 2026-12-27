@@ -1,0 +1,82 @@
+series,index,ok,ms,status,note
+coldStart,1,true,2812.535,,tools=12 fetches=3
+coldStart,2,true,823.561,,tools=12 fetches=3
+coldStart,3,true,1402.834,,tools=12 fetches=3
+coldStart,4,true,1380.398,,tools=12 fetches=3
+coldStart,5,true,4872.719,,tools=12 fetches=3
+toolGetSong,1,true,541.023,200,fetches=1 songs=ready
+toolGetSong,2,true,854.073,200,fetches=1 songs=ready
+toolGetSong,3,true,632.178,200,fetches=1 songs=ready
+toolGetSong,4,true,319.354,200,fetches=1 songs=ready
+toolGetSong,5,true,265.816,200,fetches=1 songs=ready
+toolGetSong,6,true,301.279,200,fetches=1 songs=ready
+toolGetSong,7,true,261.871,200,fetches=1 songs=ready
+toolGetSong,8,true,310.913,200,fetches=1 songs=ready
+toolGetSong,9,true,262.928,200,fetches=1 songs=ready
+toolGetSong,10,true,482.602,200,fetches=1 songs=ready
+routeFreshMiss,1,true,276.289,200,fetches=1 songs=ready
+routeCacheHit,1,true,0.075,200,fetches=0
+routeFreshMiss,2,true,267.812,200,fetches=1 songs=ready
+routeCacheHit,2,true,0.087,200,fetches=0
+routeFreshMiss,3,true,310.52,200,fetches=1 songs=ready
+routeCacheHit,3,true,0.125,200,fetches=0
+routeFreshMiss,4,true,255.479,200,fetches=1 songs=ready
+routeCacheHit,4,true,0.076,200,fetches=0
+routeFreshMiss,5,true,466.704,200,fetches=1 songs=ready
+routeCacheHit,5,true,0.078,200,fetches=0
+routeFreshMiss,6,true,465.677,200,fetches=1 songs=ready
+routeCacheHit,6,true,0.135,200,fetches=0
+routeFreshMiss,7,true,792.264,200,fetches=1 songs=ready
+routeCacheHit,7,true,0.083,200,fetches=0
+routeFreshMiss,8,true,307.905,200,fetches=1 songs=ready
+routeCacheHit,8,true,0.093,200,fetches=0
+routeInvalidIds400,1,true,0.0652,400,"local-only, no upstream fetch"
+routeInvalidIds400,2,true,0.0503,400,"local-only, no upstream fetch"
+routeInvalidIds400,3,true,0.0271,400,"local-only, no upstream fetch"
+routeInvalidIds400,4,true,0.0601,400,"local-only, no upstream fetch"
+routeInvalidIds400,5,true,0.1573,400,"local-only, no upstream fetch"
+routeInvalidIds400,6,true,0.1108,400,"local-only, no upstream fetch"
+routeInvalidIds400,7,true,0.061,400,"local-only, no upstream fetch"
+routeInvalidIds400,8,true,0.0288,400,"local-only, no upstream fetch"
+routeInvalidIds400,9,true,0.0218,400,"local-only, no upstream fetch"
+routeInvalidIds400,10,true,0.0189,400,"local-only, no upstream fetch"
+routeInvalidIds400,11,true,0.0409,400,"local-only, no upstream fetch"
+routeInvalidIds400,12,true,0.0251,400,"local-only, no upstream fetch"
+routeInvalidIds400,13,true,0.0241,400,"local-only, no upstream fetch"
+routeInvalidIds400,14,true,0.0497,400,"local-only, no upstream fetch"
+routeInvalidIds400,15,true,0.0439,400,"local-only, no upstream fetch"
+routeInvalidIds400,16,true,0.0636,400,"local-only, no upstream fetch"
+routeInvalidIds400,17,true,0.0545,400,"local-only, no upstream fetch"
+routeInvalidIds400,18,true,0.0321,400,"local-only, no upstream fetch"
+routeInvalidIds400,19,true,0.0294,400,"local-only, no upstream fetch"
+routeInvalidIds400,20,true,0.0289,400,"local-only, no upstream fetch"
+routeInvalidIds400,21,true,0.0312,400,"local-only, no upstream fetch"
+routeInvalidIds400,22,true,0.0292,400,"local-only, no upstream fetch"
+routeInvalidIds400,23,true,0.0288,400,"local-only, no upstream fetch"
+routeInvalidIds400,24,true,0.0844,400,"local-only, no upstream fetch"
+routeInvalidIds400,25,true,0.057,400,"local-only, no upstream fetch"
+routeInvalidIds400,26,true,0.0537,400,"local-only, no upstream fetch"
+routeInvalidIds400,27,true,0.1382,400,"local-only, no upstream fetch"
+routeInvalidIds400,28,true,0.0616,400,"local-only, no upstream fetch"
+routeInvalidIds400,29,true,0.0532,400,"local-only, no upstream fetch"
+routeInvalidIds400,30,true,0.0496,400,"local-only, no upstream fetch"
+routeWrongMethod405,1,true,0.0603,405,"local-only, no upstream fetch"
+routeWrongMethod405,2,true,0.0095,405,"local-only, no upstream fetch"
+routeWrongMethod405,3,true,0.0068,405,"local-only, no upstream fetch"
+routeWrongMethod405,4,true,0.0048,405,"local-only, no upstream fetch"
+routeWrongMethod405,5,true,0.0045,405,"local-only, no upstream fetch"
+routeWrongMethod405,6,true,0.0044,405,"local-only, no upstream fetch"
+routeWrongMethod405,7,true,0.0045,405,"local-only, no upstream fetch"
+routeWrongMethod405,8,true,0.0045,405,"local-only, no upstream fetch"
+routeWrongMethod405,9,true,0.0074,405,"local-only, no upstream fetch"
+routeWrongMethod405,10,true,0.0368,405,"local-only, no upstream fetch"
+routeWrongMethod405,11,true,0.0082,405,"local-only, no upstream fetch"
+routeWrongMethod405,12,true,0.0032,405,"local-only, no upstream fetch"
+routeWrongMethod405,13,true,0.002,405,"local-only, no upstream fetch"
+routeWrongMethod405,14,true,0.0017,405,"local-only, no upstream fetch"
+routeWrongMethod405,15,true,0.0082,405,"local-only, no upstream fetch"
+routeWrongMethod405,16,true,0.0017,405,"local-only, no upstream fetch"
+routeWrongMethod405,17,true,0.0016,405,"local-only, no upstream fetch"
+routeWrongMethod405,18,true,0.0015,405,"local-only, no upstream fetch"
+routeWrongMethod405,19,true,0.0016,405,"local-only, no upstream fetch"
+routeWrongMethod405,20,true,0.0015,405,"local-only, no upstream fetch"

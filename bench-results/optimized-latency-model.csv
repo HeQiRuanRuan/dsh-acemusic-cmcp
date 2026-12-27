@@ -1,0 +1,5 @@
+scenario,cards,agentPerMinute,oldMeanMs,oldP95Ms,oldMaxMs,newMeanMs,newP95Ms,newMaxMs,speedupMean,speedupP95,newRefreshPerMin,newRateLimitedCachedPerMin,newRateLimited429PerMin,maxRefreshGapMs,maxPollGapMs,maxFirstRefreshWaitMs,maxStaleSnapshotAgeMs,maxRetryWaitMs,note
+single_card,1,0,2585.025,5053.505,5309.05,924.637,1743.051,2208.973,2.8,2.9,33,0,0,1809.212,1809.212,1900.085,0,0,单卡片（不同 id 基线）
+two_cards_diff_ids,2,0,2593.751,5055.774,5309.163,1517.445,3339.019,11298.685,1.71,1.51,35,34.93,0,3476.293,1809.212,11067.298,9400.51,1666.996,2 卡片，不同 id
+three_cards_diff_ids,3,0,2584.333,5059.131,5309,2599.677,9782.186,32461.174,0.99,0.52,35,46.28,23.56,30007.53,1809.212,33548.419,14999.532,1667,3 卡片，不同 id
+two_cards_diff_ids_agent6,2,6,2593.751,5055.774,5309.163,1526.897,3397.178,11242.238,1.7,1.49,30.79,31.8,0,3476.297,1809.212,11067.585,9400.51,1667,2 卡片不同 id + 6 次/分 Agent 工具调用

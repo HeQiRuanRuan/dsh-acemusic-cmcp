@@ -1,0 +1,1461 @@
+{
+  "benchmark": "ace-music-live-baseline",
+  "schemaVersion": 1,
+  "status": "ok",
+  "gitHead": null,
+  "startedAt": "2026-12-27T12:56:28.916Z",
+  "finishedAt": "2026-12-27T12:57:45.510Z",
+  "environment": {
+    "node": "v24.19.0",
+    "platform": "win32",
+    "arch": "x64",
+    "release": "10.0.26300",
+    "cpuModel": "12th Gen Intel(R) Core(TM) i5-12400F",
+    "logicalCpus": 12,
+    "availableParallelism": 12,
+    "totalMemBytes": 34164097024,
+    "timezone": "Asia/Hong_Kong"
+  },
+  "target": {
+    "endpoint": "https://acemusic.ai/mcp",
+    "protocolVersion": "2025-06-18",
+    "method": "POST JSON-RPC over MCP Streamable HTTP; serial; fresh session per round; 30 s timeout per POST",
+    "timeoutMs": 30000,
+    "songIds": [
+      "so_dd9999ccd8c54d78adbe2e5d"
+    ],
+    "writesAttempted": false,
+    "refreshedToken": false
+  },
+  "credential": {
+    "source": "file:C:\\Users\\dx007.DX007\\.dsh\\.credentials.yaml",
+    "recordKind": "grant",
+    "configuredScope": "songs:read songs:create",
+    "expiresAt": "2026-12-27T13:38:48.696Z",
+    "remainingMsAtStart": 2539780,
+    "expired": false,
+    "validForRun": true
+  },
+  "method": {
+    "perCallTiming": "performance.now() from just before fetch() to after the response body is read and the JSON-RPC message is decoded. initialize includes reading the mcp-session-id header; it excludes notifications/initialized (reported separately).",
+    "freshness": "Fresh rounds each open a brand-new session (initialize without mcp-session-id, notifications/initialized, then tools/list and tools/call on that session). The reused series opens one session and reuses it.",
+    "stats": "median = linear-interpolation median; p95 = nearest-rank P95; p95Linear = interpolated P95; min/max over successful calls only.",
+    "failures": "Any thrown error (timeout, network, HTTP status, JSON-RPC error, isError tool result) is recorded with a redacted type/message and excluded from latency samples."
+  },
+  "results": {
+    "freshSession": {
+      "plannedRounds": 20,
+      "attemptedRounds": 20,
+      "successfulRounds": 20,
+      "failedRounds": 0,
+      "initialize": {
+        "summary": {
+          "n": 20,
+          "mean": 451.97,
+          "median": 412.843,
+          "p95": 882.865,
+          "p95Linear": 883.927,
+          "p99": 904.107,
+          "min": 263.802,
+          "max": 904.107,
+          "stdev": 167.902
+        },
+        "samplesMs": [
+          471.634,
+          296.03,
+          263.802,
+          491.178,
+          371.347,
+          904.107,
+          378.983,
+          366.396,
+          338.094,
+          443.796,
+          335.278,
+          352.373,
+          882.865,
+          566.681,
+          516.517,
+          423.71,
+          408.044,
+          441.563,
+          369.365,
+          417.641
+        ],
+        "bytes": [
+          2987,
+          2987,
+          2987,
+          2987,
+          2987,
+          2987,
+          2987,
+          2987,
+          2987,
+          2987,
+          2987,
+          2987,
+          2987,
+          2987,
+          2987,
+          2987,
+          2987,
+          2987,
+          2987,
+          2987
+        ],
+        "contentTypeKinds": [
+          "json"
+        ],
+        "sessionIdPresentEveryCall": false,
+        "serverInfo": {
+          "name": "acemusic",
+          "title": "ACE Music",
+          "version": "1.0.0",
+          "websiteUrl": "https://acemusic.ai"
+        },
+        "protocolVersion": "2025-06-18",
+        "exampleHeaders": {
+          "status": 200,
+          "contentType": "application/json; charset=utf-8",
+          "contentTypeKind": "json",
+          "etag": null,
+          "cacheControl": "no-store",
+          "age": null,
+          "server": "cloudflare",
+          "date": "Sun, 27 Dec 2026 12:56:30 GMT",
+          "sessionIdPresent": false,
+          "protocolVersionHeader": null
+        }
+      },
+      "notificationsInitialized": {
+        "summary": {
+          "n": 20,
+          "mean": 338.945,
+          "median": 284.308,
+          "p95": 671.829,
+          "p95Linear": 676.027,
+          "p99": 755.799,
+          "min": 254.366,
+          "max": 755.799,
+          "stdev": 134.188
+        },
+        "samplesMs": [
+          285.444,
+          268.046,
+          276.082,
+          300.519,
+          264.231,
+          755.799,
+          292.386,
+          271.454,
+          268.275,
+          254.366,
+          671.829,
+          269.458,
+          270.937,
+          282.777,
+          283.172,
+          342.539,
+          331.455,
+          401.489,
+          347.179,
+          341.453
+        ]
+      },
+      "toolsList": {
+        "summary": {
+          "n": 20,
+          "mean": 979.924,
+          "median": 744.936,
+          "p95": 1470.695,
+          "p95Linear": 1589.002,
+          "p99": 3836.842,
+          "min": 380.944,
+          "max": 3836.842,
+          "stdev": 745.928
+        },
+        "samplesMs": [
+          1048.511,
+          1024.075,
+          380.944,
+          616.214,
+          518.799,
+          526.576,
+          1303.465,
+          890.444,
+          3836.842,
+          668.384,
+          656.501,
+          843.114,
+          1470.695,
+          1288.074,
+          584.32,
+          750.434,
+          554.65,
+          515.374,
+          739.438,
+          1381.624
+        ],
+        "bytes": [
+          13337,
+          13337,
+          13337,
+          13337,
+          13337,
+          13337,
+          13337,
+          13337,
+          13337,
+          13337,
+          13337,
+          13337,
+          13337,
+          13337,
+          13337,
+          13337,
+          13337,
+          13337,
+          13337,
+          13337
+        ],
+        "toolCounts": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "exampleHeaders": {
+          "status": 200,
+          "contentType": "application/json; charset=utf-8",
+          "contentTypeKind": "json",
+          "etag": null,
+          "cacheControl": "no-store",
+          "age": null,
+          "server": "cloudflare",
+          "date": "Sun, 27 Dec 2026 12:56:31 GMT",
+          "sessionIdPresent": false,
+          "protocolVersionHeader": null
+        }
+      },
+      "getSong": {
+        "summary": {
+          "n": 20,
+          "mean": 538.639,
+          "median": 425.269,
+          "p95": 845.603,
+          "p95Linear": 866.52,
+          "p99": 1263.948,
+          "min": 259.498,
+          "max": 1263.948,
+          "stdev": 247.203
+        },
+        "samplesMs": [
+          259.498,
+          798.363,
+          807.058,
+          391.507,
+          1263.948,
+          815.086,
+          556.347,
+          378.485,
+          566.421,
+          539.454,
+          368.599,
+          336.631,
+          417.267,
+          414.444,
+          404.334,
+          377.161,
+          433.271,
+          845.603,
+          448.731,
+          350.565
+        ],
+        "bytes": [
+          2766,
+          2766,
+          2766,
+          2766,
+          2766,
+          2766,
+          2766,
+          2766,
+          2766,
+          2766,
+          2766,
+          2766,
+          2766,
+          2766,
+          2766,
+          2766,
+          2766,
+          2766,
+          2766,
+          2766
+        ],
+        "observation": {
+          "bytes": 2766,
+          "contentType": "json",
+          "songCount": 1,
+          "statuses": [
+            "ready"
+          ]
+        },
+        "exampleHeaders": {
+          "status": 200,
+          "contentType": "application/json; charset=utf-8",
+          "contentTypeKind": "json",
+          "etag": null,
+          "cacheControl": "no-store",
+          "age": null,
+          "server": "cloudflare",
+          "date": "Sun, 27 Dec 2026 12:56:32 GMT",
+          "sessionIdPresent": false,
+          "protocolVersionHeader": null
+        }
+      },
+      "roundTotal": {
+        "summary": {
+          "n": 20,
+          "mean": 2309.644,
+          "median": 2048.86,
+          "p95": 3041.894,
+          "p95Linear": 3140.293,
+          "p99": 5009.857,
+          "min": 1727.618,
+          "max": 5009.857,
+          "stdev": 751.874
+        },
+        "samplesMs": [
+          2065.347,
+          2386.698,
+          1728.156,
+          1799.692,
+          2418.518,
+          3001.672,
+          2531.397,
+          1906.943,
+          5009.857,
+          1906.173,
+          2032.373,
+          1801.657,
+          3041.894,
+          2552.125,
+          1788.469,
+          1893.959,
+          1727.618,
+          2204.147,
+          1904.805,
+          2491.37
+        ],
+        "definition": "initialize + notifications/initialized + tools/list + get_song, same fresh session"
+      },
+      "initializePlusList": {
+        "summary": {
+          "n": 20,
+          "mean": 1770.839,
+          "median": 1522.489,
+          "p95": 2624.497,
+          "p95Linear": 2715.433,
+          "p99": 4443.212,
+          "min": 920.828,
+          "max": 4443.212,
+          "stdev": 749.134
+        },
+        "samplesMs": [
+          1805.589,
+          1588.15,
+          920.828,
+          1407.912,
+          1154.377,
+          2186.483,
+          1974.835,
+          1528.295,
+          4443.212,
+          1366.547,
+          1663.608,
+          1464.944,
+          2624.497,
+          2137.533,
+          1384.009,
+          1516.683,
+          1294.149,
+          1358.426,
+          1455.982,
+          2140.719
+        ],
+        "definition": "initialize + notifications/initialized + tools/list, same fresh session (cold process start equivalent, excluding local tool registration)"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "attempt": true,
+          "ok": true,
+          "initializeMs": 471.6336000000001,
+          "notificationsInitializedMs": 285.4439000000002,
+          "toolsListMs": 1048.5113999999999,
+          "toolsListBytes": 13337,
+          "toolCount": 10,
+          "getSongMs": 259.4984000000004,
+          "getSongBytes": 2766,
+          "song": [
+            {
+              "id": "so_dd9999ccd8c54d78adbe2e5d",
+              "status": "ready",
+              "linkKinds": [
+                "audio",
+                "cover"
+              ]
+            }
+          ],
+          "roundTotalMs": 2065.347
+        },
+        {
+          "round": 2,
+          "attempt": true,
+          "ok": true,
+          "initializeMs": 296.02959999999985,
+          "notificationsInitializedMs": 268.0460000000003,
+          "toolsListMs": 1024.0748000000003,
+          "toolsListBytes": 13337,
+          "toolCount": 10,
+          "getSongMs": 798.3634000000002,
+          "getSongBytes": 2766,
+          "song": [
+            {
+              "id": "so_dd9999ccd8c54d78adbe2e5d",
+              "status": "ready",
+              "linkKinds": [
+                "audio",
+                "cover"
+              ]
+            }
+          ],
+          "roundTotalMs": 2386.698
+        },
+        {
+          "round": 3,
+          "attempt": true,
+          "ok": true,
+          "initializeMs": 263.8022999999994,
+          "notificationsInitializedMs": 276.0815999999995,
+          "toolsListMs": 380.9444999999996,
+          "toolsListBytes": 13337,
+          "toolCount": 10,
+          "getSongMs": 807.058399999999,
+          "getSongBytes": 2766,
+          "song": [
+            {
+              "id": "so_dd9999ccd8c54d78adbe2e5d",
+              "status": "ready",
+              "linkKinds": [
+                "audio",
+                "cover"
+              ]
+            }
+          ],
+          "roundTotalMs": 1728.156
+        },
+        {
+          "round": 4,
+          "attempt": true,
+          "ok": true,
+          "initializeMs": 491.1782999999996,
+          "notificationsInitializedMs": 300.5193999999992,
+          "toolsListMs": 616.2144000000008,
+          "toolsListBytes": 13337,
+          "toolCount": 10,
+          "getSongMs": 391.5066999999999,
+          "getSongBytes": 2766,
+          "song": [
+            {
+              "id": "so_dd9999ccd8c54d78adbe2e5d",
+              "status": "ready",
+              "linkKinds": [
+                "audio",
+                "cover"
+              ]
+            }
+          ],
+          "roundTotalMs": 1799.692
+        },
+        {
+          "round": 5,
+          "attempt": true,
+          "ok": true,
+          "initializeMs": 371.34699999999975,
+          "notificationsInitializedMs": 264.2313000000013,
+          "toolsListMs": 518.7986999999994,
+          "toolsListBytes": 13337,
+          "toolCount": 10,
+          "getSongMs": 1263.9478999999992,
+          "getSongBytes": 2766,
+          "song": [
+            {
+              "id": "so_dd9999ccd8c54d78adbe2e5d",
+              "status": "ready",
+              "linkKinds": [
+                "audio",
+                "cover"
+              ]
+            }
+          ],
+          "roundTotalMs": 2418.518
+        },
+        {
+          "round": 6,
+          "attempt": true,
+          "ok": true,
+          "initializeMs": 904.1072999999997,
+          "notificationsInitializedMs": 755.7993000000006,
+          "toolsListMs": 526.5763000000006,
+          "toolsListBytes": 13337,
+          "toolCount": 10,
+          "getSongMs": 815.0857000000015,
+          "getSongBytes": 2766,
+          "song": [
+            {
+              "id": "so_dd9999ccd8c54d78adbe2e5d",
+              "status": "ready",
+              "linkKinds": [
+                "audio",
+                "cover"
+              ]
+            }
+          ],
+          "roundTotalMs": 3001.672
+        },
+        {
+          "round": 7,
+          "attempt": true,
+          "ok": true,
+          "initializeMs": 378.9832999999999,
+          "notificationsInitializedMs": 292.38590000000113,
+          "toolsListMs": 1303.4654999999984,
+          "toolsListBytes": 13337,
+          "toolCount": 10,
+          "getSongMs": 556.3473999999987,
+          "getSongBytes": 2766,
+          "song": [
+            {
+              "id": "so_dd9999ccd8c54d78adbe2e5d",
+              "status": "ready",
+              "linkKinds": [
+                "audio",
+                "cover"
+              ]
+            }
+          ],
+          "roundTotalMs": 2531.397
+        },
+        {
+          "round": 8,
+          "attempt": true,
+          "ok": true,
+          "initializeMs": 366.3961999999992,
+          "notificationsInitializedMs": 271.4542999999976,
+          "toolsListMs": 890.4441000000006,
+          "toolsListBytes": 13337,
+          "toolCount": 10,
+          "getSongMs": 378.48519999999917,
+          "getSongBytes": 2766,
+          "song": [
+            {
+              "id": "so_dd9999ccd8c54d78adbe2e5d",
+              "status": "ready",
+              "linkKinds": [
+                "audio",
+                "cover"
+              ]
+            }
+          ],
+          "roundTotalMs": 1906.943
+        },
+        {
+          "round": 9,
+          "attempt": true,
+          "ok": true,
+          "initializeMs": 338.09439999999813,
+          "notificationsInitializedMs": 268.27520000000004,
+          "toolsListMs": 3836.8423000000003,
+          "toolsListBytes": 13337,
+          "toolCount": 10,
+          "getSongMs": 566.4206999999988,
+          "getSongBytes": 2766,
+          "song": [
+            {
+              "id": "so_dd9999ccd8c54d78adbe2e5d",
+              "status": "ready",
+              "linkKinds": [
+                "audio",
+                "cover"
+              ]
+            }
+          ],
+          "roundTotalMs": 5009.857
+        },
+        {
+          "round": 10,
+          "attempt": true,
+          "ok": true,
+          "initializeMs": 443.79599999999846,
+          "notificationsInitializedMs": 254.3662000000004,
+          "toolsListMs": 668.384399999999,
+          "toolsListBytes": 13337,
+          "toolCount": 10,
+          "getSongMs": 539.4542000000001,
+          "getSongBytes": 2766,
+          "song": [
+            {
+              "id": "so_dd9999ccd8c54d78adbe2e5d",
+              "status": "ready",
+              "linkKinds": [
+                "audio",
+                "cover"
+              ]
+            }
+          ],
+          "roundTotalMs": 1906.173
+        },
+        {
+          "round": 11,
+          "attempt": true,
+          "ok": true,
+          "initializeMs": 335.27809999999954,
+          "notificationsInitializedMs": 671.8286000000007,
+          "toolsListMs": 656.501400000001,
+          "toolsListBytes": 13337,
+          "toolCount": 10,
+          "getSongMs": 368.59899999999834,
+          "getSongBytes": 2766,
+          "song": [
+            {
+              "id": "so_dd9999ccd8c54d78adbe2e5d",
+              "status": "ready",
+              "linkKinds": [
+                "audio",
+                "cover"
+              ]
+            }
+          ],
+          "roundTotalMs": 2032.373
+        },
+        {
+          "round": 12,
+          "attempt": true,
+          "ok": true,
+          "initializeMs": 352.372800000001,
+          "notificationsInitializedMs": 269.45750000000044,
+          "toolsListMs": 843.1139000000003,
+          "toolsListBytes": 13337,
+          "toolCount": 10,
+          "getSongMs": 336.63110000000233,
+          "getSongBytes": 2766,
+          "song": [
+            {
+              "id": "so_dd9999ccd8c54d78adbe2e5d",
+              "status": "ready",
+              "linkKinds": [
+                "audio",
+                "cover"
+              ]
+            }
+          ],
+          "roundTotalMs": 1801.657
+        },
+        {
+          "round": 13,
+          "attempt": true,
+          "ok": true,
+          "initializeMs": 882.8646000000008,
+          "notificationsInitializedMs": 270.9373999999989,
+          "toolsListMs": 1470.6951000000008,
+          "toolsListBytes": 13337,
+          "toolCount": 10,
+          "getSongMs": 417.2668999999951,
+          "getSongBytes": 2766,
+          "song": [
+            {
+              "id": "so_dd9999ccd8c54d78adbe2e5d",
+              "status": "ready",
+              "linkKinds": [
+                "audio",
+                "cover"
+              ]
+            }
+          ],
+          "roundTotalMs": 3041.894
+        },
+        {
+          "round": 14,
+          "attempt": true,
+          "ok": true,
+          "initializeMs": 566.6814999999988,
+          "notificationsInitializedMs": 282.7774999999965,
+          "toolsListMs": 1288.0736000000034,
+          "toolsListBytes": 13337,
+          "toolCount": 10,
+          "getSongMs": 414.4438999999984,
+          "getSongBytes": 2766,
+          "song": [
+            {
+              "id": "so_dd9999ccd8c54d78adbe2e5d",
+              "status": "ready",
+              "linkKinds": [
+                "audio",
+                "cover"
+              ]
+            }
+          ],
+          "roundTotalMs": 2552.125
+        },
+        {
+          "round": 15,
+          "attempt": true,
+          "ok": true,
+          "initializeMs": 516.5169999999998,
+          "notificationsInitializedMs": 283.17179999999644,
+          "toolsListMs": 584.3198000000048,
+          "toolsListBytes": 13337,
+          "toolCount": 10,
+          "getSongMs": 404.33439999999973,
+          "getSongBytes": 2766,
+          "song": [
+            {
+              "id": "so_dd9999ccd8c54d78adbe2e5d",
+              "status": "ready",
+              "linkKinds": [
+                "audio",
+                "cover"
+              ]
+            }
+          ],
+          "roundTotalMs": 1788.469
+        },
+        {
+          "round": 16,
+          "attempt": true,
+          "ok": true,
+          "initializeMs": 423.70969999999943,
+          "notificationsInitializedMs": 342.53859999999986,
+          "toolsListMs": 750.4344000000056,
+          "toolsListBytes": 13337,
+          "toolCount": 10,
+          "getSongMs": 377.16139999999723,
+          "getSongBytes": 2766,
+          "song": [
+            {
+              "id": "so_dd9999ccd8c54d78adbe2e5d",
+              "status": "ready",
+              "linkKinds": [
+                "audio",
+                "cover"
+              ]
+            }
+          ],
+          "roundTotalMs": 1893.959
+        },
+        {
+          "round": 17,
+          "attempt": true,
+          "ok": true,
+          "initializeMs": 408.04389999999694,
+          "notificationsInitializedMs": 331.4545999999973,
+          "toolsListMs": 554.6502999999939,
+          "toolsListBytes": 13337,
+          "toolCount": 10,
+          "getSongMs": 433.27090000000317,
+          "getSongBytes": 2766,
+          "song": [
+            {
+              "id": "so_dd9999ccd8c54d78adbe2e5d",
+              "status": "ready",
+              "linkKinds": [
+                "audio",
+                "cover"
+              ]
+            }
+          ],
+          "roundTotalMs": 1727.618
+        },
+        {
+          "round": 18,
+          "attempt": true,
+          "ok": true,
+          "initializeMs": 441.5625,
+          "notificationsInitializedMs": 401.4887000000017,
+          "toolsListMs": 515.3744999999981,
+          "toolsListBytes": 13337,
+          "toolCount": 10,
+          "getSongMs": 845.6027000000031,
+          "getSongBytes": 2766,
+          "song": [
+            {
+              "id": "so_dd9999ccd8c54d78adbe2e5d",
+              "status": "ready",
+              "linkKinds": [
+                "audio",
+                "cover"
+              ]
+            }
+          ],
+          "roundTotalMs": 2204.147
+        },
+        {
+          "round": 19,
+          "attempt": true,
+          "ok": true,
+          "initializeMs": 369.3649000000005,
+          "notificationsInitializedMs": 347.17929999999615,
+          "toolsListMs": 739.4383000000016,
+          "toolsListBytes": 13337,
+          "toolCount": 10,
+          "getSongMs": 448.7311000000045,
+          "getSongBytes": 2766,
+          "song": [
+            {
+              "id": "so_dd9999ccd8c54d78adbe2e5d",
+              "status": "ready",
+              "linkKinds": [
+                "audio",
+                "cover"
+              ]
+            }
+          ],
+          "roundTotalMs": 1904.805
+        },
+        {
+          "round": 20,
+          "attempt": true,
+          "ok": true,
+          "initializeMs": 417.64140000000043,
+          "notificationsInitializedMs": 341.45300000000134,
+          "toolsListMs": 1381.6243999999933,
+          "toolsListBytes": 13337,
+          "toolCount": 10,
+          "getSongMs": 350.5648000000001,
+          "getSongBytes": 2766,
+          "song": [
+            {
+              "id": "so_dd9999ccd8c54d78adbe2e5d",
+              "status": "ready",
+              "linkKinds": [
+                "audio",
+                "cover"
+              ]
+            }
+          ],
+          "roundTotalMs": 2491.37
+        }
+      ],
+      "toolNames": [
+        "create_song",
+        "continue_score",
+        "upload_audio",
+        "get_skill",
+        "get_song",
+        "show_songs",
+        "download_song",
+        "list_songs",
+        "show_upgrade",
+        "get_account"
+      ]
+    },
+    "reusedSession": {
+      "sessionOpen": {
+        "initializeMs": 889.815300000002,
+        "notificationsInitializedMs": 403.2392000000036,
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "acemusic",
+          "title": "ACE Music",
+          "version": "1.0.0",
+          "websiteUrl": "https://acemusic.ai"
+        }
+      },
+      "warmup": {
+        "toolsListMs": 1116.4164999999994,
+        "getSongMs": 342.5429000000004,
+        "toolCount": 10
+      },
+      "toolsListSamples": [
+        544.4511999999959,
+        548.3928999999989,
+        546.6671999999962,
+        858.9024999999965,
+        566.3386000000028,
+        634.2846999999965,
+        509.16279999999824,
+        512.9075000000012,
+        502.51600000000326,
+        522.3611000000019,
+        523.2373000000007,
+        1444.7347999999984,
+        540.9903999999951,
+        516.1175999999978,
+        718.4200999999885,
+        1235.8662999999942,
+        828.7666999999929,
+        604.9109000000026,
+        1020.5593999999983,
+        553.2396000000008
+      ],
+      "getSongSamples": [
+        1928.9884999999995,
+        559.0868999999948,
+        364.4380999999994,
+        369.5832999999984,
+        356.9383999999991,
+        327.9817000000039,
+        363.33929999999964,
+        1086.102700000003,
+        1037.7287999999971,
+        331.03250000000116,
+        672.8072000000029,
+        445.1674999999959,
+        323.5651000000071,
+        472.273199999996,
+        382.1842999999935,
+        904.5614999999962,
+        345.77230000001146,
+        331.9189999999944,
+        338.91160000000673,
+        329.18339999999444
+      ],
+      "toolsListMeta": [
+        {
+          "bytes": 13337,
+          "toolCount": 10,
+          "contentType": "json"
+        },
+        {
+          "bytes": 13337,
+          "toolCount": 10,
+          "contentType": "json"
+        },
+        {
+          "bytes": 13337,
+          "toolCount": 10,
+          "contentType": "json"
+        },
+        {
+          "bytes": 13338,
+          "toolCount": 10,
+          "contentType": "json"
+        },
+        {
+          "bytes": 13338,
+          "toolCount": 10,
+          "contentType": "json"
+        },
+        {
+          "bytes": 13338,
+          "toolCount": 10,
+          "contentType": "json"
+        },
+        {
+          "bytes": 13338,
+          "toolCount": 10,
+          "contentType": "json"
+        },
+        {
+          "bytes": 13338,
+          "toolCount": 10,
+          "contentType": "json"
+        },
+        {
+          "bytes": 13338,
+          "toolCount": 10,
+          "contentType": "json"
+        },
+        {
+          "bytes": 13338,
+          "toolCount": 10,
+          "contentType": "json"
+        },
+        {
+          "bytes": 13338,
+          "toolCount": 10,
+          "contentType": "json"
+        },
+        {
+          "bytes": 13338,
+          "toolCount": 10,
+          "contentType": "json"
+        },
+        {
+          "bytes": 13338,
+          "toolCount": 10,
+          "contentType": "json"
+        },
+        {
+          "bytes": 13338,
+          "toolCount": 10,
+          "contentType": "json"
+        },
+        {
+          "bytes": 13338,
+          "toolCount": 10,
+          "contentType": "json"
+        },
+        {
+          "bytes": 13338,
+          "toolCount": 10,
+          "contentType": "json"
+        },
+        {
+          "bytes": 13338,
+          "toolCount": 10,
+          "contentType": "json"
+        },
+        {
+          "bytes": 13338,
+          "toolCount": 10,
+          "contentType": "json"
+        },
+        {
+          "bytes": 13338,
+          "toolCount": 10,
+          "contentType": "json"
+        },
+        {
+          "bytes": 13338,
+          "toolCount": 10,
+          "contentType": "json"
+        }
+      ],
+      "getSongMeta": [
+        {
+          "bytes": 2766,
+          "contentType": "json",
+          "songCount": 1,
+          "statuses": [
+            "ready"
+          ]
+        },
+        {
+          "bytes": 2766,
+          "contentType": "json",
+          "songCount": 1,
+          "statuses": [
+            "ready"
+          ]
+        },
+        {
+          "bytes": 2766,
+          "contentType": "json",
+          "songCount": 1,
+          "statuses": [
+            "ready"
+          ]
+        },
+        {
+          "bytes": 2767,
+          "contentType": "json",
+          "songCount": 1,
+          "statuses": [
+            "ready"
+          ]
+        },
+        {
+          "bytes": 2767,
+          "contentType": "json",
+          "songCount": 1,
+          "statuses": [
+            "ready"
+          ]
+        },
+        {
+          "bytes": 2767,
+          "contentType": "json",
+          "songCount": 1,
+          "statuses": [
+            "ready"
+          ]
+        },
+        {
+          "bytes": 2767,
+          "contentType": "json",
+          "songCount": 1,
+          "statuses": [
+            "ready"
+          ]
+        },
+        {
+          "bytes": 2767,
+          "contentType": "json",
+          "songCount": 1,
+          "statuses": [
+            "ready"
+          ]
+        },
+        {
+          "bytes": 2767,
+          "contentType": "json",
+          "songCount": 1,
+          "statuses": [
+            "ready"
+          ]
+        },
+        {
+          "bytes": 2767,
+          "contentType": "json",
+          "songCount": 1,
+          "statuses": [
+            "ready"
+          ]
+        },
+        {
+          "bytes": 2767,
+          "contentType": "json",
+          "songCount": 1,
+          "statuses": [
+            "ready"
+          ]
+        },
+        {
+          "bytes": 2767,
+          "contentType": "json",
+          "songCount": 1,
+          "statuses": [
+            "ready"
+          ]
+        },
+        {
+          "bytes": 2767,
+          "contentType": "json",
+          "songCount": 1,
+          "statuses": [
+            "ready"
+          ]
+        },
+        {
+          "bytes": 2767,
+          "contentType": "json",
+          "songCount": 1,
+          "statuses": [
+            "ready"
+          ]
+        },
+        {
+          "bytes": 2767,
+          "contentType": "json",
+          "songCount": 1,
+          "statuses": [
+            "ready"
+          ]
+        },
+        {
+          "bytes": 2767,
+          "contentType": "json",
+          "songCount": 1,
+          "statuses": [
+            "ready"
+          ]
+        },
+        {
+          "bytes": 2767,
+          "contentType": "json",
+          "songCount": 1,
+          "statuses": [
+            "ready"
+          ]
+        },
+        {
+          "bytes": 2767,
+          "contentType": "json",
+          "songCount": 1,
+          "statuses": [
+            "ready"
+          ]
+        },
+        {
+          "bytes": 2767,
+          "contentType": "json",
+          "songCount": 1,
+          "statuses": [
+            "ready"
+          ]
+        },
+        {
+          "bytes": 2767,
+          "contentType": "json",
+          "songCount": 1,
+          "statuses": [
+            "ready"
+          ]
+        }
+      ],
+      "failures": 0,
+      "toolsList": {
+        "summary": {
+          "n": 20,
+          "mean": 686.641,
+          "median": 550.816,
+          "p95": 1235.866,
+          "p95Linear": 1246.31,
+          "p99": 1444.735,
+          "min": 502.516,
+          "max": 1444.735,
+          "stdev": 265.461
+        },
+        "samplesMs": [
+          544.451,
+          548.393,
+          546.667,
+          858.902,
+          566.339,
+          634.285,
+          509.163,
+          512.908,
+          502.516,
+          522.361,
+          523.237,
+          1444.735,
+          540.99,
+          516.118,
+          718.42,
+          1235.866,
+          828.767,
+          604.911,
+          1020.559,
+          553.24
+        ],
+        "bytes": [
+          13337,
+          13337,
+          13337,
+          13338,
+          13338,
+          13338,
+          13338,
+          13338,
+          13338,
+          13338,
+          13338,
+          13338,
+          13338,
+          13338,
+          13338,
+          13338,
+          13338,
+          13338,
+          13338,
+          13338
+        ]
+      },
+      "getSong": {
+        "summary": {
+          "n": 20,
+          "mean": 563.578,
+          "median": 367.011,
+          "p95": 1086.103,
+          "p95Linear": 1128.247,
+          "p99": 1928.988,
+          "min": 323.565,
+          "max": 1928.988,
+          "stdev": 402.589
+        },
+        "samplesMs": [
+          1928.988,
+          559.087,
+          364.438,
+          369.583,
+          356.938,
+          327.982,
+          363.339,
+          1086.103,
+          1037.729,
+          331.033,
+          672.807,
+          445.167,
+          323.565,
+          472.273,
+          382.184,
+          904.561,
+          345.772,
+          331.919,
+          338.912,
+          329.183
+        ],
+        "bytes": [
+          2766,
+          2766,
+          2766,
+          2767,
+          2767,
+          2767,
+          2767,
+          2767,
+          2767,
+          2767,
+          2767,
+          2767,
+          2767,
+          2767,
+          2767,
+          2767,
+          2767,
+          2767,
+          2767,
+          2767
+        ],
+        "observation": {
+          "bytes": 2766,
+          "contentType": "json",
+          "songCount": 1,
+          "statuses": [
+            "ready"
+          ]
+        }
+      },
+      "requestedPerPhase": 20
+    }
+  },
+  "failures": [],
+  "warmup": {
+    "attempts": [
+      {
+        "ms": 2613.479,
+        "initializeMs": 807.1291,
+        "initializeHeaders": {
+          "status": 200,
+          "contentType": "application/json; charset=utf-8",
+          "contentTypeKind": "json",
+          "etag": null,
+          "cacheControl": "no-store",
+          "age": null,
+          "server": "cloudflare",
+          "date": "Sun, 27 Dec 2026 12:56:28 GMT",
+          "sessionIdPresent": false,
+          "protocolVersionHeader": null
+        },
+        "serverInfo": {
+          "name": "acemusic",
+          "title": "ACE Music",
+          "version": "1.0.0",
+          "websiteUrl": "https://acemusic.ai"
+        },
+        "protocolVersion": "2025-06-18",
+        "instructionsPresent": true,
+        "toolsListBytes": 13337,
+        "toolsListHeaders": {
+          "status": 200,
+          "contentType": "application/json; charset=utf-8",
+          "contentTypeKind": "json",
+          "etag": null,
+          "cacheControl": "no-store",
+          "age": null,
+          "server": "cloudflare",
+          "date": "Sun, 27 Dec 2026 12:56:29 GMT",
+          "sessionIdPresent": false,
+          "protocolVersionHeader": null
+        },
+        "toolCount": 10,
+        "toolNames": [
+          "create_song",
+          "continue_score",
+          "upload_audio",
+          "get_skill",
+          "get_song",
+          "show_songs",
+          "download_song",
+          "list_songs",
+          "show_upgrade",
+          "get_account"
+        ],
+        "getSongMs": 284.1826000000001,
+        "getSongHeaders": {
+          "status": 200,
+          "contentType": "application/json; charset=utf-8",
+          "contentTypeKind": "json",
+          "etag": null,
+          "cacheControl": "no-store",
+          "age": null,
+          "server": "cloudflare",
+          "date": "Sun, 27 Dec 2026 12:56:30 GMT",
+          "sessionIdPresent": false,
+          "protocolVersionHeader": null
+        },
+        "getSongBytes": 2766,
+        "observation": {
+          "isError": false,
+          "errorTextLength": 0,
+          "songCount": 1,
+          "songs": [
+            {
+              "id": "so_dd9999ccd8c54d78adbe2e5d",
+              "status": "ready",
+              "requested": true,
+              "durationSec": 45,
+              "linkKinds": [
+                "audio",
+                "cover"
+              ],
+              "hasMediaLink": true
+            }
+          ],
+          "contentBlocks": 1,
+          "instructionsPresent": false
+        }
+      }
+    ],
+    "tools": [
+      "create_song",
+      "continue_score",
+      "upload_audio",
+      "get_skill",
+      "get_song",
+      "show_songs",
+      "download_song",
+      "list_songs",
+      "show_upgrade",
+      "get_account"
+    ],
+    "song": {
+      "isError": false,
+      "errorTextLength": 0,
+      "songCount": 1,
+      "songs": [
+        {
+          "id": "so_dd9999ccd8c54d78adbe2e5d",
+          "status": "ready",
+          "requested": true,
+          "durationSec": 45,
+          "linkKinds": [
+            "audio",
+            "cover"
+          ],
+          "hasMediaLink": true
+        }
+      ],
+      "contentBlocks": 1,
+      "instructionsPresent": false
+    }
+  },
+  "comparisons": {
+    "getSongReusedMinusFreshMedianMs": -58.258,
+    "toolsListReusedMinusFreshMedianMs": -194.12,
+    "coldSessionOverheadMedianMs": 58.258,
+    "note": "Fresh rounds include the initialize + notifications/initialized handshake before each tools/list and get_song. Reused rounds issue both calls on one already-initialized session."
+  },
+  "failureCount": 0,
+  "durationMs": 76594
+}

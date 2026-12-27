@@ -1,0 +1,999 @@
+{
+  "benchmark": "ace-music-plugin-e2e-baseline",
+  "schemaVersion": 1,
+  "status": "ok",
+  "startedAt": "2026-12-27T13:02:06.936Z",
+  "finishedAt": "2026-12-27T13:02:44.905Z",
+  "environment": {
+    "node": "v24.19.0",
+    "platform": "win32",
+    "arch": "x64",
+    "release": "10.0.26300",
+    "cpuModel": "12th Gen Intel(R) Core(TM) i5-12400F",
+    "logicalCpus": 12,
+    "totalMemBytes": 34164097024
+  },
+  "target": {
+    "plugin": "index.js@HEAD (read-only import)",
+    "endpoint": "https://acemusic.ai/mcp",
+    "songIds": [
+      "so_dd9999ccd8c54d78adbe2e5d"
+    ],
+    "routePath": "/api/ace-music/songs",
+    "hostCacheTtlMsInSource": 2000,
+    "requestTimeoutMsInSource": 120000,
+    "perPostTimeoutMsInBenchmark": 30000,
+    "method": "Real plugin apply(ctx) with a fake DSH context, real DSH credential file, real network. Refresh route handler invoked in-process with a Readable request and minimal response object. Status file isolated via TEMP/TMP before import."
+  },
+  "credential": {
+    "source": "file:C:\\Users\\dx007.DX007\\.dsh\\.credentials.yaml",
+    "expiresAt": "2026-12-27T13:38:48.696Z",
+    "remainingMsAtStart": 2201760
+  },
+  "fetchLog": {
+    "total": 35,
+    "byUrl": {
+      "https://acemusic.ai/mcp": 35
+    },
+    "calls": [
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 749.66
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 202,
+        "ms": 1141.316
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 886.786
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 282.244
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 202,
+        "ms": 251.335
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 270.889
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 267.772
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 202,
+        "ms": 251.837
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 306.375
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 254.912
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 202,
+        "ms": 280.942
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 832.858
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 1552.158
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 202,
+        "ms": 1075.601
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 1461.106
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 781.563
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 753.139
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 538.832
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 324.431
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 631.05
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 318.243
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 263.158
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 298.979
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 259.535
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 309.664
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 260.928
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 480.312
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 273.055
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 266
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 308.784
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 252.775
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 464.315
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 462.98
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 791.168
+      },
+      {
+        "url": "https://acemusic.ai/mcp",
+        "ok": true,
+        "status": 200,
+        "ms": 306.394
+      }
+    ]
+  },
+  "coldStarts": [
+    {
+      "run": 1,
+      "ok": true,
+      "ms": 2812.535,
+      "toolsRegistered": 12,
+      "upstreamTools": 10,
+      "toolNames": [
+        "ace_music_status",
+        "ace_music_login",
+        "mcp__ace_music__show_songs",
+        "mcp__ace_music__create_song",
+        "mcp__ace_music__continue_score",
+        "mcp__ace_music__upload_audio",
+        "mcp__ace_music__get_skill",
+        "mcp__ace_music__get_song",
+        "mcp__ace_music__download_song",
+        "mcp__ace_music__list_songs",
+        "mcp__ace_music__show_upgrade",
+        "mcp__ace_music__get_account"
+      ],
+      "fetchCalls": 3,
+      "routeRegistered": true,
+      "routeAuth": "required",
+      "statusText": "ACE Music 连接状态：connected\n服务器：acemusic 1.0.0\n可用工具（10）：mcp__ace_music__create_song、mcp__ace_music__continue_score、mcp__ace_music__upload_audio、mcp__ace_music__get_skill、mcp__ace_music__get_song、mcp__ace_music__show_songs、mcp__ace_music__download_song、mcp__ace_music__list_songs、mcp__ace_music__show_upgrade、mcp__ace_music__get_account"
+    },
+    {
+      "run": 2,
+      "ok": true,
+      "ms": 823.561,
+      "toolsRegistered": 12,
+      "upstreamTools": 10,
+      "toolNames": [
+        "ace_music_status",
+        "ace_music_login",
+        "mcp__ace_music__show_songs",
+        "mcp__ace_music__create_song",
+        "mcp__ace_music__continue_score",
+        "mcp__ace_music__upload_audio",
+        "mcp__ace_music__get_skill",
+        "mcp__ace_music__get_song",
+        "mcp__ace_music__download_song",
+        "mcp__ace_music__list_songs",
+        "mcp__ace_music__show_upgrade",
+        "mcp__ace_music__get_account"
+      ],
+      "fetchCalls": 3,
+      "routeRegistered": true,
+      "routeAuth": "required",
+      "statusText": "ACE Music 连接状态：connected\n服务器：acemusic 1.0.0\n可用工具（10）：mcp__ace_music__create_song、mcp__ace_music__continue_score、mcp__ace_music__upload_audio、mcp__ace_music__get_skill、mcp__ace_music__get_song、mcp__ace_music__show_songs、mcp__ace_music__download_song、mcp__ace_music__list_songs、mcp__ace_music__show_upgrade、mcp__ace_music__get_account"
+    },
+    {
+      "run": 3,
+      "ok": true,
+      "ms": 1402.834,
+      "toolsRegistered": 12,
+      "upstreamTools": 10,
+      "toolNames": [
+        "ace_music_status",
+        "ace_music_login",
+        "mcp__ace_music__show_songs",
+        "mcp__ace_music__create_song",
+        "mcp__ace_music__continue_score",
+        "mcp__ace_music__upload_audio",
+        "mcp__ace_music__get_skill",
+        "mcp__ace_music__get_song",
+        "mcp__ace_music__download_song",
+        "mcp__ace_music__list_songs",
+        "mcp__ace_music__show_upgrade",
+        "mcp__ace_music__get_account"
+      ],
+      "fetchCalls": 3,
+      "routeRegistered": true,
+      "routeAuth": "required",
+      "statusText": "ACE Music 连接状态：connected\n服务器：acemusic 1.0.0\n可用工具（10）：mcp__ace_music__create_song、mcp__ace_music__continue_score、mcp__ace_music__upload_audio、mcp__ace_music__get_skill、mcp__ace_music__get_song、mcp__ace_music__show_songs、mcp__ace_music__download_song、mcp__ace_music__list_songs、mcp__ace_music__show_upgrade、mcp__ace_music__get_account"
+    },
+    {
+      "run": 4,
+      "ok": true,
+      "ms": 1380.398,
+      "toolsRegistered": 12,
+      "upstreamTools": 10,
+      "toolNames": [
+        "ace_music_status",
+        "ace_music_login",
+        "mcp__ace_music__show_songs",
+        "mcp__ace_music__create_song",
+        "mcp__ace_music__continue_score",
+        "mcp__ace_music__upload_audio",
+        "mcp__ace_music__get_skill",
+        "mcp__ace_music__get_song",
+        "mcp__ace_music__download_song",
+        "mcp__ace_music__list_songs",
+        "mcp__ace_music__show_upgrade",
+        "mcp__ace_music__get_account"
+      ],
+      "fetchCalls": 3,
+      "routeRegistered": true,
+      "routeAuth": "required",
+      "statusText": "ACE Music 连接状态：connected\n服务器：acemusic 1.0.0\n可用工具（10）：mcp__ace_music__create_song、mcp__ace_music__continue_score、mcp__ace_music__upload_audio、mcp__ace_music__get_skill、mcp__ace_music__get_song、mcp__ace_music__show_songs、mcp__ace_music__download_song、mcp__ace_music__list_songs、mcp__ace_music__show_upgrade、mcp__ace_music__get_account"
+    },
+    {
+      "run": 5,
+      "ok": true,
+      "ms": 4872.719,
+      "toolsRegistered": 12,
+      "upstreamTools": 10,
+      "toolNames": [
+        "ace_music_status",
+        "ace_music_login",
+        "mcp__ace_music__show_songs",
+        "mcp__ace_music__create_song",
+        "mcp__ace_music__continue_score",
+        "mcp__ace_music__upload_audio",
+        "mcp__ace_music__get_skill",
+        "mcp__ace_music__get_song",
+        "mcp__ace_music__download_song",
+        "mcp__ace_music__list_songs",
+        "mcp__ace_music__show_upgrade",
+        "mcp__ace_music__get_account"
+      ],
+      "fetchCalls": 3,
+      "routeRegistered": true,
+      "routeAuth": "required",
+      "statusText": "ACE Music 连接状态：connected\n服务器：acemusic 1.0.0\n可用工具（10）：mcp__ace_music__create_song、mcp__ace_music__continue_score、mcp__ace_music__upload_audio、mcp__ace_music__get_skill、mcp__ace_music__get_song、mcp__ace_music__show_songs、mcp__ace_music__download_song、mcp__ace_music__list_songs、mcp__ace_music__show_upgrade、mcp__ace_music__get_account"
+    }
+  ],
+  "connected": {
+    "statusText": "ACE Music 连接状态：connected\n服务器：acemusic 1.0.0\n可用工具（10）：mcp__ace_music__create_song、mcp__ace_music__continue_score、mcp__ace_music__upload_audio、mcp__ace_music__get_skill、mcp__ace_music__get_song、mcp__ace_music__show_songs、mcp__ace_music__download_song、mcp__ace_music__list_songs、mcp__ace_music__show_upgrade、mcp__ace_music__get_account",
+    "tools": [
+      "ace_music_status",
+      "ace_music_login",
+      "mcp__ace_music__show_songs",
+      "mcp__ace_music__create_song",
+      "mcp__ace_music__continue_score",
+      "mcp__ace_music__upload_audio",
+      "mcp__ace_music__get_skill",
+      "mcp__ace_music__get_song",
+      "mcp__ace_music__download_song",
+      "mcp__ace_music__list_songs",
+      "mcp__ace_music__show_upgrade",
+      "mcp__ace_music__get_account"
+    ],
+    "staticTools": [
+      "ace_music_status",
+      "ace_music_login"
+    ],
+    "upstreamTools": [
+      "show_songs",
+      "create_song",
+      "continue_score",
+      "upload_audio",
+      "get_skill",
+      "get_song",
+      "download_song",
+      "list_songs",
+      "show_upgrade",
+      "get_account"
+    ],
+    "route": {
+      "kind": "exact",
+      "path": "/api/ace-music/songs",
+      "auth": "required",
+      "hasHandler": true
+    }
+  },
+  "toolGetSong": {
+    "summary": {
+      "n": 10,
+      "mean": 423.204,
+      "median": 315.133,
+      "p95": 854.073,
+      "p95Linear": 754.22,
+      "p99": 854.073,
+      "min": 261.871,
+      "max": 854.073,
+      "stdev": 200.409
+    },
+    "samplesMs": [
+      541.023,
+      854.073,
+      632.178,
+      319.354,
+      265.816,
+      301.279,
+      261.871,
+      310.913,
+      262.928,
+      482.602
+    ],
+    "observations": [
+      {
+        "ms": 541.023,
+        "fetchDelta": 1,
+        "songCount": 1,
+        "statuses": [
+          "ready"
+        ],
+        "hasAudioUrl": true,
+        "textBytes": 1478,
+        "hasAceMusic": true,
+        "hasStructuredContent": true
+      },
+      {
+        "ms": 854.073,
+        "fetchDelta": 1,
+        "songCount": 1,
+        "statuses": [
+          "ready"
+        ],
+        "hasAudioUrl": true,
+        "textBytes": 1478,
+        "hasAceMusic": true,
+        "hasStructuredContent": true
+      },
+      {
+        "ms": 632.178,
+        "fetchDelta": 1,
+        "songCount": 1,
+        "statuses": [
+          "ready"
+        ],
+        "hasAudioUrl": true,
+        "textBytes": 1478,
+        "hasAceMusic": true,
+        "hasStructuredContent": true
+      },
+      {
+        "ms": 319.354,
+        "fetchDelta": 1,
+        "songCount": 1,
+        "statuses": [
+          "ready"
+        ],
+        "hasAudioUrl": true,
+        "textBytes": 1478,
+        "hasAceMusic": true,
+        "hasStructuredContent": true
+      },
+      {
+        "ms": 265.816,
+        "fetchDelta": 1,
+        "songCount": 1,
+        "statuses": [
+          "ready"
+        ],
+        "hasAudioUrl": true,
+        "textBytes": 1478,
+        "hasAceMusic": true,
+        "hasStructuredContent": true
+      },
+      {
+        "ms": 301.279,
+        "fetchDelta": 1,
+        "songCount": 1,
+        "statuses": [
+          "ready"
+        ],
+        "hasAudioUrl": true,
+        "textBytes": 1478,
+        "hasAceMusic": true,
+        "hasStructuredContent": true
+      },
+      {
+        "ms": 261.871,
+        "fetchDelta": 1,
+        "songCount": 1,
+        "statuses": [
+          "ready"
+        ],
+        "hasAudioUrl": true,
+        "textBytes": 1478,
+        "hasAceMusic": true,
+        "hasStructuredContent": true
+      },
+      {
+        "ms": 310.913,
+        "fetchDelta": 1,
+        "songCount": 1,
+        "statuses": [
+          "ready"
+        ],
+        "hasAudioUrl": true,
+        "textBytes": 1478,
+        "hasAceMusic": true,
+        "hasStructuredContent": true
+      },
+      {
+        "ms": 262.928,
+        "fetchDelta": 1,
+        "songCount": 1,
+        "statuses": [
+          "ready"
+        ],
+        "hasAudioUrl": true,
+        "textBytes": 1478,
+        "hasAceMusic": true,
+        "hasStructuredContent": true
+      },
+      {
+        "ms": 482.602,
+        "fetchDelta": 1,
+        "songCount": 1,
+        "statuses": [
+          "ready"
+        ],
+        "hasAudioUrl": true,
+        "textBytes": 1478,
+        "hasAceMusic": true,
+        "hasStructuredContent": true
+      }
+    ],
+    "note": "Full plugin path: accessToken() (credential readRecord) → openSession() (existing session) → POST tools/call get_song → decode → normalizeResult → text/hint assembly. No create_song hydration path involved."
+  },
+  "routeLocalReject": {
+    "invalidIds": {
+      "status": 400,
+      "code": "bad-request",
+      "upstreamFetches": 0,
+      "summary": {
+        "n": 30,
+        "mean": 0.053,
+        "median": 0.05,
+        "p95": 0.138,
+        "p95Linear": 0.126,
+        "p99": 0.157,
+        "min": 0.019,
+        "max": 0.157,
+        "stdev": 0.033
+      },
+      "samplesMs": [
+        0.0652,
+        0.0503,
+        0.0271,
+        0.0601,
+        0.1573,
+        0.1108,
+        0.061,
+        0.0288,
+        0.0218,
+        0.0189,
+        0.0409,
+        0.0251,
+        0.0241,
+        0.0497,
+        0.0439,
+        0.0636,
+        0.0545,
+        0.0321,
+        0.0294,
+        0.0289,
+        0.0312,
+        0.0292,
+        0.0288,
+        0.0844,
+        0.057,
+        0.0537,
+        0.1382,
+        0.0616,
+        0.0532,
+        0.0496
+      ],
+      "note": "readJsonBody + normalizeRefreshIds + writeJson on a pre-connected connector; includes no network."
+    },
+    "wrongMethod": {
+      "status": 405,
+      "upstreamFetches": 0,
+      "summary": {
+        "n": 20,
+        "mean": 0.009,
+        "median": 0.004,
+        "p95": 0.037,
+        "p95Linear": 0.038,
+        "p99": 0.06,
+        "min": 0.002,
+        "max": 0.06,
+        "stdev": 0.014
+      },
+      "samplesMs": [
+        0.0603,
+        0.0095,
+        0.0068,
+        0.0048,
+        0.0045,
+        0.0044,
+        0.0045,
+        0.0045,
+        0.0074,
+        0.0368,
+        0.0082,
+        0.0032,
+        0.002,
+        0.0017,
+        0.0082,
+        0.0017,
+        0.0016,
+        0.0015,
+        0.0016,
+        0.0015
+      ]
+    }
+  },
+  "routeFreshVsCache": {
+    "cacheTtlMsInSource": 2000,
+    "waitBeforeMissMs": 2160,
+    "pairs": [
+      {
+        "pair": 1,
+        "missMs": 276.289,
+        "missUpstreamFetches": 1,
+        "hitMs": 0.075,
+        "hitUpstreamFetches": 0,
+        "songs": [
+          {
+            "id": "so_dd9999ccd8c54d78adbe2e5d",
+            "status": "ready",
+            "live": false,
+            "hasAudioUrl": true,
+            "hasCoverUrl": true,
+            "durationSec": 45
+          }
+        ],
+        "hitSongs": [
+          {
+            "id": "so_dd9999ccd8c54d78adbe2e5d",
+            "status": "ready",
+            "live": false,
+            "hasAudioUrl": true,
+            "hasCoverUrl": true,
+            "durationSec": 45
+          }
+        ],
+        "missBodyBytes": 362,
+        "hitReturnsSameSnapshot": true
+      },
+      {
+        "pair": 2,
+        "missMs": 267.812,
+        "missUpstreamFetches": 1,
+        "hitMs": 0.087,
+        "hitUpstreamFetches": 0,
+        "songs": [
+          {
+            "id": "so_dd9999ccd8c54d78adbe2e5d",
+            "status": "ready",
+            "live": false,
+            "hasAudioUrl": true,
+            "hasCoverUrl": true,
+            "durationSec": 45
+          }
+        ],
+        "hitSongs": [
+          {
+            "id": "so_dd9999ccd8c54d78adbe2e5d",
+            "status": "ready",
+            "live": false,
+            "hasAudioUrl": true,
+            "hasCoverUrl": true,
+            "durationSec": 45
+          }
+        ],
+        "missBodyBytes": 362,
+        "hitReturnsSameSnapshot": true
+      },
+      {
+        "pair": 3,
+        "missMs": 310.52,
+        "missUpstreamFetches": 1,
+        "hitMs": 0.125,
+        "hitUpstreamFetches": 0,
+        "songs": [
+          {
+            "id": "so_dd9999ccd8c54d78adbe2e5d",
+            "status": "ready",
+            "live": false,
+            "hasAudioUrl": true,
+            "hasCoverUrl": true,
+            "durationSec": 45
+          }
+        ],
+        "hitSongs": [
+          {
+            "id": "so_dd9999ccd8c54d78adbe2e5d",
+            "status": "ready",
+            "live": false,
+            "hasAudioUrl": true,
+            "hasCoverUrl": true,
+            "durationSec": 45
+          }
+        ],
+        "missBodyBytes": 362,
+        "hitReturnsSameSnapshot": true
+      },
+      {
+        "pair": 4,
+        "missMs": 255.479,
+        "missUpstreamFetches": 1,
+        "hitMs": 0.076,
+        "hitUpstreamFetches": 0,
+        "songs": [
+          {
+            "id": "so_dd9999ccd8c54d78adbe2e5d",
+            "status": "ready",
+            "live": false,
+            "hasAudioUrl": true,
+            "hasCoverUrl": true,
+            "durationSec": 45
+          }
+        ],
+        "hitSongs": [
+          {
+            "id": "so_dd9999ccd8c54d78adbe2e5d",
+            "status": "ready",
+            "live": false,
+            "hasAudioUrl": true,
+            "hasCoverUrl": true,
+            "durationSec": 45
+          }
+        ],
+        "missBodyBytes": 362,
+        "hitReturnsSameSnapshot": true
+      },
+      {
+        "pair": 5,
+        "missMs": 466.704,
+        "missUpstreamFetches": 1,
+        "hitMs": 0.078,
+        "hitUpstreamFetches": 0,
+        "songs": [
+          {
+            "id": "so_dd9999ccd8c54d78adbe2e5d",
+            "status": "ready",
+            "live": false,
+            "hasAudioUrl": true,
+            "hasCoverUrl": true,
+            "durationSec": 45
+          }
+        ],
+        "hitSongs": [
+          {
+            "id": "so_dd9999ccd8c54d78adbe2e5d",
+            "status": "ready",
+            "live": false,
+            "hasAudioUrl": true,
+            "hasCoverUrl": true,
+            "durationSec": 45
+          }
+        ],
+        "missBodyBytes": 362,
+        "hitReturnsSameSnapshot": true
+      },
+      {
+        "pair": 6,
+        "missMs": 465.677,
+        "missUpstreamFetches": 1,
+        "hitMs": 0.135,
+        "hitUpstreamFetches": 0,
+        "songs": [
+          {
+            "id": "so_dd9999ccd8c54d78adbe2e5d",
+            "status": "ready",
+            "live": false,
+            "hasAudioUrl": true,
+            "hasCoverUrl": true,
+            "durationSec": 45
+          }
+        ],
+        "hitSongs": [
+          {
+            "id": "so_dd9999ccd8c54d78adbe2e5d",
+            "status": "ready",
+            "live": false,
+            "hasAudioUrl": true,
+            "hasCoverUrl": true,
+            "durationSec": 45
+          }
+        ],
+        "missBodyBytes": 362,
+        "hitReturnsSameSnapshot": true
+      },
+      {
+        "pair": 7,
+        "missMs": 792.264,
+        "missUpstreamFetches": 1,
+        "hitMs": 0.083,
+        "hitUpstreamFetches": 0,
+        "songs": [
+          {
+            "id": "so_dd9999ccd8c54d78adbe2e5d",
+            "status": "ready",
+            "live": false,
+            "hasAudioUrl": true,
+            "hasCoverUrl": true,
+            "durationSec": 45
+          }
+        ],
+        "hitSongs": [
+          {
+            "id": "so_dd9999ccd8c54d78adbe2e5d",
+            "status": "ready",
+            "live": false,
+            "hasAudioUrl": true,
+            "hasCoverUrl": true,
+            "durationSec": 45
+          }
+        ],
+        "missBodyBytes": 362,
+        "hitReturnsSameSnapshot": true
+      },
+      {
+        "pair": 8,
+        "missMs": 307.905,
+        "missUpstreamFetches": 1,
+        "hitMs": 0.093,
+        "hitUpstreamFetches": 0,
+        "songs": [
+          {
+            "id": "so_dd9999ccd8c54d78adbe2e5d",
+            "status": "ready",
+            "live": false,
+            "hasAudioUrl": true,
+            "hasCoverUrl": true,
+            "durationSec": 45
+          }
+        ],
+        "hitSongs": [
+          {
+            "id": "so_dd9999ccd8c54d78adbe2e5d",
+            "status": "ready",
+            "live": false,
+            "hasAudioUrl": true,
+            "hasCoverUrl": true,
+            "durationSec": 45
+          }
+        ],
+        "missBodyBytes": 362,
+        "hitReturnsSameSnapshot": true
+      }
+    ],
+    "freshUpstreamMiss": {
+      "summary": {
+        "n": 8,
+        "mean": 392.831,
+        "median": 309.212,
+        "p95": 792.264,
+        "p95Linear": 678.318,
+        "p99": 792.264,
+        "min": 255.479,
+        "max": 792.264,
+        "stdev": 182.199
+      },
+      "samplesMs": [
+        276.289,
+        267.812,
+        310.52,
+        255.479,
+        466.704,
+        465.677,
+        792.264,
+        307.905
+      ],
+      "upstreamFetchesPerCall": 1,
+      "note": "Handler latency of POST /api/ace-music/songs when older than the 2 s cache: credential read + get_song + decode + normalize + cache write + JSON response. Excludes DSH HTTP server/auth/socket and browser."
+    },
+    "cacheHit": {
+      "summary": {
+        "n": 8,
+        "mean": 0.094,
+        "median": 0.085,
+        "p95": 0.135,
+        "p95Linear": 0.131,
+        "p99": 0.135,
+        "min": 0.075,
+        "max": 0.135,
+        "stdev": 0.023
+      },
+      "samplesMs": [
+        0.0745,
+        0.0869,
+        0.1248,
+        0.0756,
+        0.0778,
+        0.1348,
+        0.083,
+        0.0933
+      ],
+      "upstreamFetchesPerCall": 0,
+      "note": "Second identical POST immediately after a miss (within 2 s TTL): no upstream fetch, returns the cached snapshot."
+    },
+    "medianHitSavingMs": 309.127,
+    "lastObservedSong": {
+      "id": "so_dd9999ccd8c54d78adbe2e5d",
+      "status": "ready",
+      "live": false,
+      "hasAudioUrl": true,
+      "hasCoverUrl": true,
+      "durationSec": 45
+    },
+    "observedReadyWithFinalAudio": true
+  },
+  "credentialReads": {
+    "count": 35,
+    "successful": 35,
+    "summaryMs": {
+      "n": 35,
+      "mean": 0.606,
+      "median": 0.483,
+      "p95": 1.403,
+      "p95Linear": 1.349,
+      "p99": 1.489,
+      "min": 0.201,
+      "max": 1.489,
+      "stdev": 0.363
+    },
+    "note": "readRecord-equivalent calls made by the real plugin during this run (bootstrap + every RPC/tool execute + each refresh). The fake ctx times a readFileSync + YAML parse; DSH's real credentials service may cache."
+  },
+  "statusFile": {
+    "exists": true,
+    "bytes": 609,
+    "plugin": "dsh-acemusic-cmcp",
+    "status": "connected",
+    "toolsCount": 10,
+    "serverInfo": {
+      "name": "acemusic",
+      "title": "ACE Music",
+      "version": "1.0.0",
+      "websiteUrl": "https://acemusic.ai"
+    },
+    "keys": [
+      "plugin",
+      "status",
+      "lastError",
+      "tools",
+      "serverInfo",
+      "connectedAt",
+      "auth",
+      "updatedAt"
+    ],
+    "hasTokenLikeKeys": false
+  },
+  "notes": [
+    "This is a real-plugin, real-network measurement of index.js@HEAD, not a browser test. Browser rendering, React scheduling, paint, and DSH HTTP/auth transport are excluded.",
+    "The fake ctx returns the real grant parsed from DSH's credential file; token refresh and OAuth are deliberately disabled, and the token was valid for the whole run (checked at start).",
+    "The route handler is called directly with an in-memory request/response pair; the Host's short-lived cache is the plugin's own Map, so 2 s TTL behaviour and fetch counts are genuine.",
+    "Cold-start runs share one process and one module instance; each run uses a fresh apply(ctx), a fresh session and a fresh tool registry. Module import/JIT time is not included.",
+    "No create_song/upload or other write-style tool was called; only tools/list, get_song, and local route validation."
+  ],
+  "durationMs": 37969
+}

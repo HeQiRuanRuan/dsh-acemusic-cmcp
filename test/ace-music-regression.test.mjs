@@ -19,6 +19,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const isolatedTemp = mkdtempSync(path.join(os.tmpdir(), 'ace-music-regression-'))
 process.env.TEMP = isolatedTemp
 process.env.TMP = isolatedTemp
+// Keep the plugin's tool-manifest cache inside this test's temp directory.
+// Without this, a mocked tools/list would be cached into the real DSH_HOME.
+process.env.DSH_HOME = isolatedTemp
 const plugin = await import(`${pathToFileURL(path.join(root, 'index.js')).href}?test=${Date.now()}`)
 
 const ids = ['so_test_song_a', 'so_test_song_b']
@@ -198,12 +201,19 @@ for (const song of created.aceMusic.songs) {
 assert.equal(upstream.getSongCalls, 1, 'create_song hydrated through exactly one immediate get_song')
 
 // 2. The browser refresh route reports rendering/live, then final/ready with a new URL.
+const beforeCachedRefresh = upstream.getSongCalls
 let refreshed = await refresh({ ids })
 assert.equal(refreshed.status, 200)
 assert.equal(refreshed.json.ok, true)
+assert.equal(upstream.getSongCalls, beforeCachedRefresh, 'the first refresh reuses the create_song snapshot')
 assert.ok(refreshed.json.songs.every(song => song.status === 'rendering' && song.live && song.audioUrl.includes('/live')))
 upstream.version = 2
 for (const song of upstream.songs.values()) { song.status = 'ready'; song.duration_sec = 180 }
+const beforeFresh = upstream.getSongCalls
+refreshed = await refresh({ ids, fresh: true })
+assert.equal(refreshed.status, 200)
+assert.equal(upstream.getSongCalls, beforeFresh + 1, 'fresh:true bypasses the 2 s Host cache')
+assert.ok(refreshed.json.songs.every(song => song.status === 'ready' && !song.live && song.audioUrl.includes('/final?v=2')))
 await delay(2100) // let the short-lived Host response cache expire
 refreshed = await refresh({ ids })
 assert.equal(refreshed.json.ok, true)
@@ -211,6 +221,7 @@ assert.ok(refreshed.json.songs.every(song => song.status === 'ready' && !song.li
 assert.ok(refreshed.json.songs.every(song => song.audioUrl.includes('/final?v=2')))
 
 // 3. Concurrent watchers share one upstream get_song request.
+await delay(1700) // let the Host's smooth refresh spacing release the next slot
 const beforeDedupe = upstream.getSongCalls
 const one = ['so_test_song_a']
 const [r1, r2, r3] = await Promise.all([refresh({ ids: one }), refresh({ ids: one }), refresh({ ids: one })])

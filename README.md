@@ -48,6 +48,17 @@ DSH 0.4.0-rc.1 的通用 MCP 连接器（`@deepseek-ai/dsh-mcp-manager` / `@deep
 - **每轮独立**：同一对话里每一轮使用播放器工具都会得到自己的卡片；重载或回放时从会话事件重建（歌曲结果、Step 开始与 Assistant 消息），历史卡片的位置与内容不会丢。
 - **原生控件**：封面、标题、模型、时长、状态标签，以及播放/暂停、进度条、音量和下载菜单都由浏览器原生 `<audio>` 控件提供。
 
+## 性能实测（有数据，不是口头承诺）
+
+完整方法、原始样本、限制和复现命令见 [PERFORMANCE.md](PERFORMANCE.md)。要点：
+
+- **热启动工具就绪：约 303 倍，超过 100 倍目标。** 真实网络、20 对交错 A/B：旧版从加载到 10 个上游工具可用，中位 **921.3 ms**（P95 1329 ms）；新版中位 **3.0 ms**（P95 5.4 ms）。即使拿新版最慢一次（5.95 ms）对比旧版最快一次（836 ms），也快 **141 倍**。10 个工具的名称/描述/参数 schema 与旧版完全一致。
+  - 做法：把公开的 `tools/list` 清单缓存到 `$DSH_HOME/cache/dsh-acemusic-cmcp/tools-manifest.json`，命中后无需等网络即可注册工具；后台仍完整重新连接并校验。**注意：这里快的是“工具先可用”；后台校验到 `connected` 仍要约 0.93 s，状态会如实显示“本地缓存/后台核验中”。首次安装、无缓存时仍需完整网络握手（本次预热约 3.0 s）。**
+- **重复读技能文档：缓存命中时约 9,000–12,000 倍。** 实测 `get_skill` 首次 324–385 ms，之后 **0.02–0.04 ms**；命中时 0 次上游请求，内容逐字一致。仅内存缓存、10 分钟 TTL；首次读取仍需走上游。
+- **播放器完成态显示：约 2.4–2.9 倍（模型估算，基于实测 RTT）。** 首查由 2.5 s 提前到 0.4 s，响应后的空等由 5 s 缩到 1.5 s，并绕过 2 s 旧缓存；单卡平均约 **2.59–2.92 s → 0.90–1.23 s**。**不是 100 倍**：ACE 没有完成推送（实测可选 SSE 通道 405、`listChanged=false`），每次 `get_song` 中位约 0.31–0.43 s，这就是下限。单卡是目标场景；2 张不同歌曲卡片约 1.7 倍；3 张同时生成会被 36 次/分钟预算分摊，可能不比旧版快，不建议同时开 3 张以上（详见报告）。
+- **请求量涨了，但有限流。** 单卡刷新约 **11 → 33 次/分钟**；Host 在单个 DSH 进程内对刷新轮询设 **36 次/60 s** 共享预算，并让相邻两次刷新至少间隔约 **1.67 s**，避免多卡瞬间花光预算后集体等窗口。所有工具调用都计入 60 s 窗口；超过时，缓存不超过 15 s 就回缓存 + `rateLimited`，否则 429 + `retryAfterMs`，客户端自动退避；给正常创作留约 24 次/分钟。主动工具调用不受该限流器阻塞。
+- **不会变快的部分**：ACE 生成歌曲（1–3 分钟）、普通工具调用（约 0.3–1 s）、首次无缓存握手、后台连接核验。本地 CPU 开销只占一次上游调用的 <1%，所以“全链路 100 倍”做不到；本报告不承诺它。
+
 ## 安装（详细步骤）
 
 前置条件：DeepSeek Harness `0.4.0-rc.1` 或同一 `0.4.x` 版本（`engines.dsh: ^0.4.0-rc.1`）、一个 ACE Music 账号，并可以访问 `github.com` 与 `acemusic.ai`。
@@ -95,6 +106,7 @@ git clone https://github.com/HeQiRuanRuan/dsh-acemusic-cmcp.git
 
 - OAuth token 保存在 DSH 的凭据库中（键 `mcp-client/ace-music-dsh`），插件不会把它写到自己的文件或日志里，也不会暴露给浏览器端。
 - `/api/ace-music/songs` 等 Host 路由声明 `auth: "required"`，由 DSH 的同源会话认证保护；浏览器只拿到歌曲信息，不拿到 ACE 的访问令牌。
+- 性能缓存只保存公开信息：工具清单文件只含 `name / description / inputSchema`（7 天过期、256 KB / 64 工具上限）；`get_skill` 文档只放内存（10 分钟、最多 16 条），登录/授权变化时清空。没有 grant 时不加载缓存工具；后台校验授权失败会移除缓存工具，瞬时网络失败则保留并明确标注“后台核验失败”。
 - 这是社区项目，不是 ACE Music 或 OpenAI 的官方发行。ACE Music 是第三方服务：生成、续写、上传、下载等操作按 ACE Music 的计费和套餐规则消耗积分/上传额度，请先了解其[积分说明](https://acemusic.ai/zh/help/articles/credits-usage/)；本项目不包含任何积分或绕过计费的能力。
 - 请不要把真实的 token、cookie 或账号凭据提交到仓库。测试里出现的 `apiKey` 都是模拟用的占位符。
 
@@ -107,9 +119,12 @@ git clone https://github.com/HeQiRuanRuan/dsh-acemusic-cmcp.git
   ```sh
   node test/ace-music-regression.test.mjs
   node test/ace-music-client-nodes.test.mjs
+  node test/ace-music-cache.test.mjs
+  node test/ace-music-ratelimit.test.mjs
   ```
 
-  或 `npm test`。前者覆盖实时链接、完成后刷新、并发去重、无效 id 拒绝与授权失效；后者覆盖即时展示、每轮独立播放器、生成完后定位到最终回答上方、历史回放中「先有 Step、后有歌曲结果」的顺序、旧快照不回退，以及 `ready` 但尚未返回最终音频的情况。
+  或 `npm test`。四组分别覆盖：实时链接、完成后刷新、`fresh` 绕过缓存、并发去重、无效 id 拒绝与授权失效；即时展示、每轮独立播放器、定位到最终回答上方、历史回放顺序、旧快照不回退与 `ready` 但无最终音频；热启动缓存、无 grant/授权失败/瞬时失败/空清单/分页、按工具 diff 与失败重试、`get_skill` 并发取消与清理；36 次/分钟刷新预算、缓存回退与 429。
+- 性能基准（会访问真实只读上游，需要有效 ACE Music 授权）与复现命令见 [PERFORMANCE.md](PERFORMANCE.md)；基线结果在 `bench-results/baseline-summary.json`，改进后结果在 `bench-results/optimized-summary.json`。
 
 ## 文件结构
 
@@ -121,6 +136,8 @@ git clone https://github.com/HeQiRuanRuan/dsh-acemusic-cmcp.git
 | `assets/player-card.png` | 上面展示的真实对话播放卡片截图 |
 | `assets/player-card-placement.png` | 卡片位于最终回答上方的真实对话截图 |
 | `test/` | 离线回归测试 |
+| `bench/`、`bench-results/` | 性能基准脚本、原始样本与前后对照结果 |
+| `PERFORMANCE.md` | 性能实测方法、数据、限制与复现步骤 |
 | `README.en.md` | English README |
 
 ## 许可

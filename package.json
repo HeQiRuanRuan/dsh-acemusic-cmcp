@@ -28,7 +28,7 @@
     "dsh": "^0.4.0-rc.1"
   },
   "scripts": {
-    "test": "node test/ace-music-regression.test.mjs && node test/ace-music-client-nodes.test.mjs"
+    "test": "node test/ace-music-regression.test.mjs && node test/ace-music-client-nodes.test.mjs && node test/ace-music-cache.test.mjs && node test/ace-music-ratelimit.test.mjs"
   },
   "exports": {
     ".": "./index.js",

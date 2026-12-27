@@ -1,0 +1,692 @@
+{
+  "benchmark": "ace-music-optimized-summary",
+  "schemaVersion": 2,
+  "task": "task-9",
+  "status": "ok",
+  "generatedAt": "2026-12-27T13:33:12.685Z",
+  "labels": {
+    "hotstart": "MEASURED — baseline snapshot vs frozen optimized index.js, real credential file, real upstream, fake DSH ctx, 20 interleaved A/B pairs, isolated temp DSH_HOME, pre-warmed B cache; B waits for background live validation before dispose.",
+    "skillCache": "MEASURED — real network get_skill on the optimized plugin; 1 cold upstream fetch + 2 in-memory cache hits per name, verified by fetch counters.",
+    "latencyModel": "MODEL — calibrated with the same measured RTT D / D_hit as the baseline model; not a browser end-to-end measurement. Task-9 uses the smoothed limiter (1667 ms min refresh spacing, 36/60 s shared budget, 15 s fallback cache cap) and multi-card DIFFERENT-id scenarios."
+  },
+  "frozenHashes": {
+    "indexJs": "8ee7d48114e3e6b0d997adce37181b90b35903fc1fbd283db696db110ac2f499",
+    "clientJs": "f72763100b9e7b360f5ae1c69cd0fff2d8fc1bbc3f3d3e144759dc67dc96de86"
+  },
+  "sourceHashes": {
+    "baseline": {
+      "indexJs": "fa24e8fde7cbdcbe16db5c641ed6f3edc4b808ce822b7a0bec8ad816ed30441e",
+      "clientJs": "3d064ac18d786b5eebb6e4a5942f78820e8b312dfeb0f9c1359a0bde8b841e3f",
+      "note": "bench-results/baseline/index.js (git HEAD a5ced74 snapshot) + baseline/client.js"
+    },
+    "optimized": {
+      "indexJs": "8ee7d48114e3e6b0d997adce37181b90b35903fc1fbd283db696db110ac2f499",
+      "clientJs": "f72763100b9e7b360f5ae1c69cd0fff2d8fc1bbc3f3d3e144759dc67dc96de86",
+      "note": "frozen working-tree index.js + client.js used by the A/B and model runs"
+    },
+    "gitHead": "a5ced74944f6f977d571f4e47010c5fc49bd4a97",
+    "currentAtSummary": {
+      "indexJs": "8ee7d48114e3e6b0d997adce37181b90b35903fc1fbd283db696db110ac2f499",
+      "clientJs": "f72763100b9e7b360f5ae1c69cd0fff2d8fc1bbc3f3d3e144759dc67dc96de86",
+      "baselineIndexJs": "fa24e8fde7cbdcbe16db5c641ed6f3edc4b808ce822b7a0bec8ad816ed30441e",
+      "baselineClientJs": "3d064ac18d786b5eebb6e4a5942f78820e8b312dfeb0f9c1359a0bde8b841e3f"
+    },
+    "hashConsistency": {
+      "matchesFrozenHashes": true,
+      "abPrePostUnchanged": true,
+      "consistentBetweenAbAndModel": true,
+      "optimizedUnchangedSinceRun": true
+    },
+    "trackedChanges": [
+      " M README.en.md",
+      " M README.md",
+      " M client.js",
+      " M index.js",
+      " M package.json",
+      " M test/ace-music-regression.test.mjs"
+    ]
+  },
+  "headline": {
+    "hotstart": {
+      "baselineRuns": 20,
+      "optimizedRuns": 20,
+      "failures": 0,
+      "baselineAllTenToolsMs": {
+        "n": 20,
+        "medianMs": 921.284,
+        "p95Ms": 1328.572,
+        "minMs": 836.167,
+        "maxMs": 2386.468,
+        "meanMs": 1026.931,
+        "stdevMs": 342.06
+      },
+      "optimizedAllTenToolsMs": {
+        "n": 20,
+        "medianMs": 3.037,
+        "p95Ms": 5.429,
+        "minMs": 2.081,
+        "maxMs": 5.946,
+        "meanMs": 3.345,
+        "stdevMs": 1.052
+      },
+      "speedup": {
+        "medianRatioBaselineOverOptimized": 303.35,
+        "p95RatioBaselineOverOptimized": 244.72,
+        "worstCaseRatioSlowestOptimizedVsFastestBaseline": 140.63,
+        "optimizedFasterThanFastestBaselineCount": 20,
+        "baselineFasterThanSlowestOptimizedCount": 0,
+        "optimizedRunsUsingCacheCount": 20,
+        "baselineRunsWithLiveFetchCount": 20
+      },
+      "backgroundConnectedValidatedMs": {
+        "baseline": {
+          "n": 20,
+          "medianMs": 923.788,
+          "p95Ms": 1330.293,
+          "minMs": 842.35,
+          "maxMs": 2388.666,
+          "meanMs": 1029.892,
+          "stdevMs": 341.978
+        },
+        "optimized": {
+          "n": 20,
+          "medianMs": 925.019,
+          "p95Ms": 2594.889,
+          "minMs": 841.402,
+          "maxMs": 2694.662,
+          "meanMs": 1110.266,
+          "stdevMs": 533.499
+        }
+      },
+      "fetchCountAtToolsReady": {
+        "baseline": {
+          "3": 20
+        },
+        "optimized": {
+          "0": 20
+        }
+      },
+      "fetchCountAtConnected": {
+        "baseline": {
+          "3": 20
+        },
+        "optimized": {
+          "3": 20
+        }
+      },
+      "applyCallReturnMs": {
+        "baseline": {
+          "n": 20,
+          "mean": 3.162,
+          "median": 3.168,
+          "p95": 4.405,
+          "p95Linear": 4.433,
+          "p99": 4.962,
+          "min": 1.803,
+          "max": 4.962,
+          "stdev": 0.839
+        },
+        "optimized": {
+          "n": 20,
+          "mean": 2.684,
+          "median": 2.339,
+          "p95": 4.892,
+          "p95Linear": 4.905,
+          "p99": 5.143,
+          "min": 1.652,
+          "max": 5.143,
+          "stdev": 0.976
+        }
+      },
+      "toolDefinitions": {
+        "equal": true,
+        "allMcpToolNamesEqual": true,
+        "allMcpDefinitionsDigestEqual": true,
+        "passthroughDefinitionsDigestEqual": true,
+        "comparedTools": 10,
+        "differences": [],
+        "baselineDigest": "73dbe7d173fb1d83edaaf65d74a8116b647c71c33c89ec6c89e61ea20c2cbceb",
+        "optimizedDigest": "73dbe7d173fb1d83edaaf65d74a8116b647c71c33c89ec6c89e61ea20c2cbceb",
+        "stableAcrossRuns": {
+          "baseline": true,
+          "optimized": true
+        }
+      },
+      "toolManifestCache": {
+        "afterPrewarm": {
+          "exists": true,
+          "relativePath": "cache/dsh-acemusic-cmcp/tools-manifest.json",
+          "bytes": 11404,
+          "version": 1,
+          "savedAt": 1798378162890,
+          "savedAtIso": "2026-12-27T13:29:22.890Z",
+          "topLevelKeys": [
+            "version",
+            "savedAt",
+            "tools"
+          ],
+          "toolCount": 10,
+          "toolNames": [
+            "create_song",
+            "continue_score",
+            "upload_audio",
+            "get_skill",
+            "get_song",
+            "show_songs",
+            "download_song",
+            "list_songs",
+            "show_upgrade",
+            "get_account"
+          ],
+          "toolFieldNames": [
+            "description",
+            "inputSchema",
+            "name"
+          ],
+          "containsCredentialLikeText": false,
+          "containsSongOrUrlLikeText": false
+        },
+        "afterRuns": {
+          "exists": true,
+          "relativePath": "cache/dsh-acemusic-cmcp/tools-manifest.json",
+          "bytes": 11404,
+          "version": 1,
+          "savedAt": 1798378207574,
+          "savedAtIso": "2026-12-27T13:30:07.574Z",
+          "topLevelKeys": [
+            "version",
+            "savedAt",
+            "tools"
+          ],
+          "toolCount": 10,
+          "toolNames": [
+            "create_song",
+            "continue_score",
+            "upload_audio",
+            "get_skill",
+            "get_song",
+            "show_songs",
+            "download_song",
+            "list_songs",
+            "show_upgrade",
+            "get_account"
+          ],
+          "toolFieldNames": [
+            "description",
+            "inputSchema",
+            "name"
+          ],
+          "containsCredentialLikeText": false,
+          "containsSongOrUrlLikeText": false
+        }
+      },
+      "realDshHomeIsolation": {
+        "realDshHomeCachePath": "~/.dsh/cache/dsh-acemusic-cmcp/tools-manifest.json",
+        "before": {
+          "exists": true,
+          "mtimeMs": 1798377925344.2727
+        },
+        "after": {
+          "exists": true,
+          "mtimeMs": 1798377925344.2727
+        },
+        "unchanged": true,
+        "note": "The real ~/.dsh tool-manifest cache was untouched; B wrote only to the isolated temp DSH_HOME."
+      },
+      "sourceIsolation": {
+        "tempDir": "private mkdtemp for TEMP/TMP and DSH_HOME",
+        "dshHome": "isolated temp DSH_HOME (not real ~/.dsh)",
+        "cacheRelativePath": "cache/dsh-acemusic-cmcp/tools-manifest.json",
+        "credentialSource": "file:C:\\Users\\dx007.DX007\\.dsh\\.credentials.yaml",
+        "credentialFileReadByFakeCtx": "real DSH credential file (readRecord-equivalent)"
+      }
+    },
+    "skillCache": {
+      "performed": true,
+      "startup": {
+        "primaryMs": 4.297,
+        "backgroundConnectedMs": 851.743
+      },
+      "cases": [
+        {
+          "args": {
+            "name": "score-format"
+          },
+          "coldMs": 385.151,
+          "warmMs": [
+            0.041,
+            0.022
+          ],
+          "warmMedianMs": 0.041,
+          "upstreamFetches": 1,
+          "cacheHits": 2,
+          "matchesExpected": true,
+          "resultsIdentical": true,
+          "textChars": 4254,
+          "perCall": [
+            {
+              "call": 1,
+              "ok": true,
+              "ms": 385.151,
+              "upstreamFetchDelta": 1,
+              "textBytes": 4282,
+              "textChars": 4254,
+              "hasStructuredContent": false,
+              "resultJsonBytes": 4468
+            },
+            {
+              "call": 2,
+              "ok": true,
+              "ms": 0.041,
+              "upstreamFetchDelta": 0,
+              "textBytes": 4282,
+              "textChars": 4254,
+              "hasStructuredContent": false,
+              "resultJsonBytes": 4468
+            },
+            {
+              "call": 3,
+              "ok": true,
+              "ms": 0.022,
+              "upstreamFetchDelta": 0,
+              "textBytes": 4282,
+              "textChars": 4254,
+              "hasStructuredContent": false,
+              "resultJsonBytes": 4468
+            }
+          ]
+        },
+        {
+          "args": {
+            "name": "lyrics"
+          },
+          "coldMs": 324.12,
+          "warmMs": [
+            0.041,
+            0.026
+          ],
+          "warmMedianMs": 0.041,
+          "upstreamFetches": 1,
+          "cacheHits": 2,
+          "matchesExpected": true,
+          "resultsIdentical": true,
+          "textChars": 5211,
+          "perCall": [
+            {
+              "call": 1,
+              "ok": true,
+              "ms": 324.12,
+              "upstreamFetchDelta": 1,
+              "textBytes": 5233,
+              "textChars": 5211,
+              "hasStructuredContent": false,
+              "resultJsonBytes": 5411
+            },
+            {
+              "call": 2,
+              "ok": true,
+              "ms": 0.041,
+              "upstreamFetchDelta": 0,
+              "textBytes": 5233,
+              "textChars": 5211,
+              "hasStructuredContent": false,
+              "resultJsonBytes": 5411
+            },
+            {
+              "call": 3,
+              "ok": true,
+              "ms": 0.026,
+              "upstreamFetchDelta": 0,
+              "textBytes": 5233,
+              "textChars": 5211,
+              "hasStructuredContent": false,
+              "resultJsonBytes": 5411
+            }
+          ]
+        }
+      ]
+    },
+    "playerLatencyModel": {
+      "task": "task-9",
+      "kind": "MODEL (calibrated with the SAME measured per-request RTT as the baseline model); NOT a browser end-to-end measurement",
+      "D_ms": 309.212,
+      "D_hit_ms": 0.085,
+      "constants": {
+        "old": {
+          "firstMs": 2500,
+          "intervalMs": 5000,
+          "errorMinMs": 2500,
+          "maxIntervalMs": 20000,
+          "cacheTtlMs": 2000
+        },
+        "new": {
+          "firstMs": 400,
+          "intervalMs": 1500,
+          "errorMinMs": 2500,
+          "maxIntervalMs": 20000,
+          "cacheTtlMs": 2000,
+          "fallbackMaxAgeMs": 15000,
+          "budget": 36,
+          "windowMs": 60000,
+          "minRefreshIntervalMs": 1667
+        }
+      },
+      "singleCardAnalytic": {
+        "old": {
+          "firstMs": 2500,
+          "intervalMs": 5000,
+          "firstCheckWindowMeanMs": 1559.212,
+          "firstCheckWindowMaxMs": 2809.212,
+          "steadyMeanOptimisticMs": 2654.606,
+          "steadyMeanConservativeMs": 2963.818,
+          "worstOptimisticMs": 5309.212,
+          "worstConservativeMs": 5618.424
+        },
+        "new": {
+          "firstMs": 400,
+          "intervalMs": 1500,
+          "firstUsefulPollStartSeededMs": 1900.085,
+          "firstCheckWindowSeededMeanMs": 1259.255,
+          "firstCheckWindowSeededMaxMs": 2209.297,
+          "firstCheckWindowEmptyMeanMs": 509.212,
+          "firstCheckWindowEmptyMaxMs": 709.212,
+          "steadyMeanOptimisticMs": 904.606,
+          "steadyMeanConservativeMs": 1213.818,
+          "worstOptimisticMs": 1809.212,
+          "worstConservativeMs": 2118.424,
+          "singleCardLimiterNote": "Single card refresh starts are 1809.212 ms apart (> 1667 ms min spacing) and ~33.16/min (< 36/min budget): the smoothed limiter does not bind for one isolated card."
+        },
+        "speedup": {
+          "steadyMeanOptimistic": 2.93,
+          "steadyMeanConservative": 2.44,
+          "worstOptimistic": 2.93,
+          "worstConservative": 2.65
+        }
+      },
+      "scenarios": [
+        {
+          "id": "single_card",
+          "label": "单卡片（不同 id 基线）",
+          "cards": 1,
+          "agentPerMinute": 0,
+          "old": {
+            "meanMs": 2585.025,
+            "medianMs": 2496.946,
+            "p95Ms": 5053.505,
+            "maxMs": 5309.05,
+            "refreshFetchesPerMinute": 11,
+            "rateLimitedCachedPerMinute": 0,
+            "rateLimited429PerMinute": 0
+          },
+          "new": {
+            "meanMs": 924.637,
+            "medianMs": 929.466,
+            "p95Ms": 1743.051,
+            "maxMs": 2208.973,
+            "refreshFetchesPerMinute": 33,
+            "rateLimitedCachedPerMinute": 0,
+            "rateLimited429PerMinute": 0,
+            "maxRefreshGapMs": 1809.212,
+            "maxPollGapMs": 1809.212,
+            "maxFirstRefreshWaitMs": 1900.085,
+            "maxStaleSnapshotAgeMs": 0,
+            "maxRetryWaitMs": 0
+          },
+          "speedupMean": 2.8,
+          "speedupP95": 2.9,
+          "note": "Old reference: baseline 1 independent card(s), different ids, no limiter. New: final optimized code, smoothed refresh limiter (min start spacing 1667 ms, 36/60000 ms budget), fallback cache <= 15000 ms, seeded first-poll cache."
+        },
+        {
+          "id": "two_cards_diff_ids",
+          "label": "2 卡片，不同 id",
+          "cards": 2,
+          "agentPerMinute": 0,
+          "old": {
+            "meanMs": 2593.751,
+            "medianMs": 2507.858,
+            "p95Ms": 5055.774,
+            "maxMs": 5309.163,
+            "refreshFetchesPerMinute": 21.85,
+            "rateLimitedCachedPerMinute": 0,
+            "rateLimited429PerMinute": 0
+          },
+          "new": {
+            "meanMs": 1517.445,
+            "medianMs": 1253.315,
+            "p95Ms": 3339.019,
+            "maxMs": 11298.685,
+            "refreshFetchesPerMinute": 35,
+            "rateLimitedCachedPerMinute": 34.93,
+            "rateLimited429PerMinute": 0,
+            "maxRefreshGapMs": 3476.293,
+            "maxPollGapMs": 1809.212,
+            "maxFirstRefreshWaitMs": 11067.298,
+            "maxStaleSnapshotAgeMs": 9400.51,
+            "maxRetryWaitMs": 1666.996
+          },
+          "speedupMean": 1.71,
+          "speedupP95": 1.51,
+          "note": "Old reference: baseline 2 independent card(s), different ids, no limiter. New: final optimized code, smoothed refresh limiter (min start spacing 1667 ms, 36/60000 ms budget), fallback cache <= 15000 ms, seeded first-poll cache."
+        },
+        {
+          "id": "three_cards_diff_ids",
+          "label": "3 卡片，不同 id",
+          "cards": 3,
+          "agentPerMinute": 0,
+          "old": {
+            "meanMs": 2584.333,
+            "medianMs": 2491.137,
+            "p95Ms": 5059.131,
+            "maxMs": 5309,
+            "refreshFetchesPerMinute": 32.69,
+            "rateLimitedCachedPerMinute": 0,
+            "rateLimited429PerMinute": 0
+          },
+          "new": {
+            "meanMs": 2599.677,
+            "medianMs": 1589.486,
+            "p95Ms": 9782.186,
+            "maxMs": 32461.174,
+            "refreshFetchesPerMinute": 35,
+            "rateLimitedCachedPerMinute": 46.28,
+            "rateLimited429PerMinute": 23.56,
+            "maxRefreshGapMs": 30007.53,
+            "maxPollGapMs": 1809.212,
+            "maxFirstRefreshWaitMs": 33548.419,
+            "maxStaleSnapshotAgeMs": 14999.532,
+            "maxRetryWaitMs": 1667
+          },
+          "speedupMean": 0.99,
+          "speedupP95": 0.52,
+          "note": "Old reference: baseline 3 independent card(s), different ids, no limiter. New: final optimized code, smoothed refresh limiter (min start spacing 1667 ms, 36/60000 ms budget), fallback cache <= 15000 ms, seeded first-poll cache."
+        },
+        {
+          "id": "two_cards_diff_ids_agent6",
+          "label": "2 卡片不同 id + 6 次/分 Agent 工具调用",
+          "cards": 2,
+          "agentPerMinute": 6,
+          "old": {
+            "meanMs": 2593.751,
+            "medianMs": 2507.858,
+            "p95Ms": 5055.774,
+            "maxMs": 5309.163,
+            "refreshFetchesPerMinute": 21.85,
+            "rateLimitedCachedPerMinute": 0,
+            "rateLimited429PerMinute": 0
+          },
+          "new": {
+            "meanMs": 1526.897,
+            "medianMs": 1258.644,
+            "p95Ms": 3397.178,
+            "maxMs": 11242.238,
+            "refreshFetchesPerMinute": 30.79,
+            "rateLimitedCachedPerMinute": 31.8,
+            "rateLimited429PerMinute": 0,
+            "maxRefreshGapMs": 3476.297,
+            "maxPollGapMs": 1809.212,
+            "maxFirstRefreshWaitMs": 11067.585,
+            "maxStaleSnapshotAgeMs": 9400.51,
+            "maxRetryWaitMs": 1667
+          },
+          "speedupMean": 1.7,
+          "speedupP95": 1.49,
+          "note": "Old reference: baseline 2 independent card(s), different ids, no limiter + 6 agent calls/min (shared 36/60 s budget). New: final optimized code, smoothed refresh limiter (min start spacing 1667 ms, 36/60000 ms budget), fallback cache <= 15000 ms, seeded first-poll cache."
+        }
+      ],
+      "keyFindings": [
+        "Single card: old mean 2585.025 ms → new 924.637 ms (2.8× mean, P95 2.9×); analytic steady-state 2.93× optimistic / 2.44× conservative. Still in the expected ~2.4–2.9× range; the limiter does not bind for one isolated card.",
+        "2 cards, different ids: old mean 2593.751 ms → new 1517.445 ms (1.71× mean, P95 1.51×). The earlier task-4 \"2 cards still ~2.9×\" figure was for two cards sharing the same ids (shared cache/in-flight) and is NOT valid here; different-id cards only share the global refresh limiter.",
+        "3 cards, different ids: old mean 2584.333 ms → new 2599.677 ms (0.99× mean, P95 0.52×). Per-card refresh rate is capped near 36/3 = 12/min by the smoothed limiter.",
+        "2 cards different ids + 6 agent tool calls/min: old reference mean 2593.751 ms → new 1526.897 ms (1.7×). Agent calls share the 36/60 s tools/call budget with refresh, reducing refresh headroom.",
+        "Black-window check (new, constant measured D): single card max refresh-start gap 1809.212 ms (limiter never binds). 2 cards different ids: steady pacing keeps max refresh-start gap at 3476.293 ms and the oldest fallback snapshot at 9400.51 ms (< 15000 cap), 0 429/trial — no window-rollover stall; however the startup phase collision pushed the second card's first refresh wait to up to 11067.298 ms (tail; mean still 1517.445 ms). 3 cards different ids: the shared 36/min budget leaves ~12 refreshes/min per card; max refresh-start gap 30007.53 ms, oldest snapshot 14999.532 ms, and 429 responses when a starved card's cache exceeds 15 s (23.56/min continuous, 0.788/trial) — smoothing removes the old single-burst-then-rollover stall for 1–2 cards, but 3 different-id cards still show long tails / retry starvation; the constant-D model can phase-lock, so see jitterSensitivity injected after this run (jittered sensitivity run)."
+      ],
+      "jitterSensitivity": {
+        "note": "Sensitivity run: same model, 5,000 latency trials / 100 rate trials, each upstream refresh duration = D × U(0.75,1.25) to break deterministic phase-locking. Not the primary constant-D numbers, but shows tail sensitivity.",
+        "settings": {
+          "trials": 5000,
+          "rateTrials": 100,
+          "jitter": "D × U(0.75,1.25)"
+        },
+        "scenarios": {
+          "single_card": {
+            "meanMs": 937.572,
+            "p95Ms": 1745.955,
+            "maxMs": 2275.568,
+            "speedupMean": 2.76,
+            "speedupP95": 2.89,
+            "maxRefreshGapMs": 1886.507,
+            "maxFirstRefreshWaitMs": 1900.085,
+            "maxStaleSnapshotAgeMs": 0,
+            "rateLimited429PerMinute": 0,
+            "refreshFetchesPerMinute": 32.82
+          },
+          "two_cards_diff_ids": {
+            "meanMs": 1523.03,
+            "p95Ms": 3384.703,
+            "maxMs": 11175.608,
+            "speedupMean": 1.71,
+            "speedupP95": 1.5,
+            "maxRefreshGapMs": 3549.824,
+            "maxFirstRefreshWaitMs": 12562.345,
+            "maxStaleSnapshotAgeMs": 10900.595,
+            "rateLimited429PerMinute": 0,
+            "refreshFetchesPerMinute": 35
+          },
+          "three_cards_diff_ids": {
+            "meanMs": 2266.681,
+            "p95Ms": 7109.77,
+            "maxMs": 24419.548,
+            "speedupMean": 1.15,
+            "speedupP95": 0.71,
+            "maxRefreshGapMs": 23339.19,
+            "maxFirstRefreshWaitMs": 29103.146,
+            "maxStaleSnapshotAgeMs": 14969.562,
+            "rateLimited429PerMinute": 0.64,
+            "refreshFetchesPerMinute": 35
+          },
+          "two_cards_diff_ids_agent6": {
+            "meanMs": 1516.318,
+            "p95Ms": 3352.391,
+            "maxMs": 11263.789,
+            "speedupMean": 1.71,
+            "speedupP95": 1.51,
+            "maxRefreshGapMs": 3546.167,
+            "maxFirstRefreshWaitMs": 12565.958,
+            "maxStaleSnapshotAgeMs": 10900.595,
+            "rateLimited429PerMinute": 0,
+            "refreshFetchesPerMinute": 30.79
+          }
+        }
+      },
+      "sourceEvidence": {
+        "baselineClientSha256": "3d064ac18d786b5eebb6e4a5942f78820e8b312dfeb0f9c1359a0bde8b841e3f",
+        "baselineIndexSha256": "fa24e8fde7cbdcbe16db5c641ed6f3edc4b808ce822b7a0bec8ad816ed30441e",
+        "optimizedClientSha256": "f72763100b9e7b360f5ae1c69cd0fff2d8fc1bbc3f3d3e144759dc67dc96de86",
+        "optimizedIndexSha256": "8ee7d48114e3e6b0d997adce37181b90b35903fc1fbd283db696db110ac2f499",
+        "oldHasRememberRefreshSnapshot": false,
+        "oldHasRateLimiter": false,
+        "newClientFreshLine": 347,
+        "newClientFirstPollLine": 31,
+        "newClientIntervalLine": 32,
+        "newClientRateLimitBranchLine": 354,
+        "newClientRetryAfterLine": 373,
+        "newClientRateLimitedNextDelayLine": null,
+        "newHostFreshLine": 1258,
+        "newHostCacheBypassLine": 1211,
+        "newHostMinIntervalConstLine": 38,
+        "newHostMinIntervalUseLine": 442,
+        "newHostBudgetUseLine": 446,
+        "newHostFallbackAgeLine": 1217,
+        "newHostToolsCallCountLine": 729,
+        "newHostRememberSnapshotCalls": 5,
+        "newClientSendsFresh": true,
+        "newHostHonorsFresh": true,
+        "optimizedSourceMatchesFrozen": true
+      }
+    }
+  },
+  "details": {
+    "abFile": "bench-results/optimized-hotstart-ab.json",
+    "abCsv": "bench-results/optimized-hotstart-ab-samples.csv",
+    "modelFile": "bench-results/optimized-latency-model.json",
+    "modelCsv": "bench-results/optimized-latency-model.csv"
+  },
+  "files": [
+    {
+      "path": "bench-results/optimized-hotstart-ab.json",
+      "bytes": 857225,
+      "sha256": "56fb29cddec63479221308a3575546de70fb9ead2104296a742d955f6c415533"
+    },
+    {
+      "path": "bench-results/optimized-hotstart-ab-samples.csv",
+      "bytes": 2839,
+      "sha256": "e1db8447f675912e844d48f8a6b6f504af417b31926737d31fcf4abbeb3dd68e"
+    },
+    {
+      "path": "bench-results/optimized-latency-model.json",
+      "bytes": 22516,
+      "sha256": "a15d67759c9f97fef1601010d69a1d7bb6e355fb685225f8e954ee1dcd1a859b"
+    },
+    {
+      "path": "bench-results/optimized-latency-model.csv",
+      "bytes": 943,
+      "sha256": "cd87c7b45db972e308412d5739f05ccfc0ceebb25898593b3690b7304a3d2a8d"
+    },
+    {
+      "path": "bench/ab-hotstart-bench.mjs",
+      "bytes": 45089,
+      "sha256": "6673988a0e51e2498a607304415ca1cd0533dcc3df5c2383d464d0bbc1cbbcde"
+    },
+    {
+      "path": "bench/optimized-latency-model.mjs",
+      "bytes": 36259,
+      "sha256": "431dcd745f5689371d2298c484ed75703d039f56874f0f276761ccb35cffe416"
+    },
+    {
+      "path": "bench/optimized-summary.mjs",
+      "bytes": 15975,
+      "sha256": "d010b86c82875d441b45f483cc1be7a6e3559c55ba71210809e9d748c4cd905c"
+    },
+    {
+      "path": "bench/README-optimized.md",
+      "bytes": 14928,
+      "sha256": "3c91e23d9e96192407066cab31925f5382bf7c9021efeb1f5411a9154f01422e"
+    }
+  ],
+  "filesNote": "optimized-summary.json cannot list its own final hash; other optimized-* files and scripts are listed with sizes and SHA-256. Baseline files were not modified.",
+  "reproduce": [
+    "cd \"<repo>\"",
+    "node bench/ab-hotstart-bench.mjs --pairs=20      # real network; needs valid ACE Music grant; isolated temp DSH_HOME; 20 interleaved A/B pairs + get_skill cold/warm validation",
+    "node bench/optimized-latency-model.mjs            # task-9 model: single / 2-card / 3-card different ids / 2 cards + 6 agent calls/min; same measured D/D_hit",
+    "node bench/optimized-summary.mjs                  # rebuilds this summary and checks the frozen hashes"
+  ],
+  "limitations": [
+    "Hot-start timing is apply→all 10 mcp__ace_music__* tools registered under a fake DSH ctx; DSH loader / HTTP / auth overhead excluded for both groups equally. B still performs the full live tools/list validation in the background (reported separately, ~0.93 s median).",
+    "A 20-pair A/B run took ~1–2 minutes on a varying network; medians/P95 are reported with min/max and per-run CSV. B's warm metric requires a pre-warmed cache; first-ever start still pays the live tools/list round trip (pre-warm ~1.9 s this run).",
+    "Player latency is a MODEL, not a browser measurement; T (ACE completion time) is external and modeled uniform; D/D_hit are measured medians and constant in the primary model (a jittered sensitivity is included).",
+    "Task-9 multi-card scenarios use DIFFERENT ids: no shared 2 s cache / in-flight joining across cards, only the shared smoothed limiter (1667 ms min spacing, 36/60 s tools/call budget) and the 15 s fallback cap. The earlier task-4 \"2 cards still ~2.9×\" figure was for two same-id cards under the old limiter and is superseded.",
+    "2 cards different ids: 1.71× mean / 1.51× P95; max refresh-start gap 3.48 s, oldest fallback snapshot 9.40 s, 0 429s — steady pacing removes the window-rollover stall, but a startup phase collision leaves a tail (max 11.3 s, first-refresh wait up to 11.1 s). 3 cards different ids: mean ≈ baseline (0.99× constant D, 1.15× with jitter), P95 worse (0.52× / 0.71×), and constant-D retry starvation produces a 30 s max refresh gap and 429s; jitter reduces but does not remove the tail. 2 cards + 6 agent calls/min: 1.70× mean.",
+    "The constant-D multi-card model can phase-lock (especially the 3-card retry starvation). jitterSensitivity (5,000 trials with D × U(0.75,1.25)) is reported alongside; mean/P95 directions hold, tails remain sensitive.",
+    "Only read-only calls were made in the A/B and skill validation: initialize, notifications/initialized, tools/list, get_skill (documentation). No create_song/upload/other write or billable tool; no credentials printed or written."
+  ]
+}
